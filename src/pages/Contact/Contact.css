@@ -1,0 +1,118 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-info h2 {
+  font-size: 1.8rem;
+}
+
+.contact-info__intro {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+/* Contact Info Cards */
+.contact-info__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.contact-info__card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+}
+
+.contact-info__card:hover {
+  border-color: var(--gold-light);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(4px);
+}
+
+.contact-info__card--whatsapp:hover {
+  border-color: #25D366;
+}
+
+.contact-info__card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-light), rgba(201, 168, 76, 0.15));
+  color: var(--gold-hover);
+  flex-shrink: 0;
+}
+
+.contact-info__card-icon--whatsapp {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white;
+}
+
+.contact-info__card h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+  font-family: var(--font-body);
+}
+
+.contact-info__card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Social */
+.contact-info__social h4 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+}
+
+/* Form Card */
+.contact-form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-form-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.contact-form-card__subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+/* Map */
+.contact-map {
+  margin-top: 20px;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-form-card {
+    padding: 28px 20px;
+  }
+}
