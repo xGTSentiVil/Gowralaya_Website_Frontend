@@ -1,0 +1,142 @@
+.lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lead-form__head h3 {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.lead-form__head p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.lead-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lead-form__field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lead-form__field input,
+.lead-form__field textarea {
+  padding: 13px 16px;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+  resize: vertical;
+}
+
+.lead-form__field input:focus,
+.lead-form__field textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+  background: #fff;
+}
+
+.lead-form__field input::placeholder,
+.lead-form__field textarea::placeholder {
+  color: var(--text-light);
+}
+
+.lead-form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 28px;
+  background: var(--gold);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-gold);
+  transition: all var(--transition-base);
+  margin-top: 4px;
+}
+
+.lead-form__submit:hover:not(:disabled) {
+  background: var(--gold-hover);
+  transform: translateY(-2px);
+}
+
+.lead-form__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.lead-form__call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold-hover);
+  margin-top: 2px;
+}
+
+.lead-form__call:hover { color: var(--text-primary); }
+
+.lead-form__error {
+  padding: 10px 14px;
+  background: #FFF3F0;
+  border: 1px solid #FFCCC7;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: #CF1322;
+}
+
+.lead-form__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 36px 20px;
+}
+
+.lead-form__success svg:first-child { color: #4CAF50; }
+.lead-form__success h3 { font-size: 1.4rem; }
+.lead-form__success p { color: var(--text-secondary); font-size: 0.92rem; }
+
+.lead-form__wa-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #25D366 !important;
+  font-weight: 500;
+}
+
+.lead-form__resend {
+  margin-top: 8px;
+  padding: 10px 22px;
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  color: var(--gold-hover);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+}
+
+.lead-form__resend:hover { background: var(--gold); color: #fff; }
+
+/* Compact variant sits in a card (sidebar / inline band) */
+.lead-form--compact {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-md);
+}

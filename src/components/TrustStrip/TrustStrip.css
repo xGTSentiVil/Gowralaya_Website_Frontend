@@ -1,0 +1,27 @@
+.trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.trust-strip--dark .trust-badge {
+  background: rgba(253, 248, 240, 0.06);
+  border-color: rgba(253, 248, 240, 0.14);
+  color: var(--text-on-dark-muted);
+}
+
+.trust-strip--dark .trust-badge svg {
+  color: var(--gold-light);
+}
+
+@media (max-width: 768px) {
+  .trust-strip {
+    gap: 10px;
+  }
+
+  .trust-badge {
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
+}

@@ -1,3 +1,31 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TRUST CONTENT — structure only, no claims shipped by default.
+//   The arrays below (approvals, certifications, materials, testimonials,
+//   trustHighlights) are intentionally EMPTY. The UI components that read them
+//   (TrustStrip, MaterialSpecs, Testimonials) render NOTHING while empty, so no
+//   unverified claim ever goes live.
+//   ▶ To publish: fill an array with REAL, verified facts only. Example shapes
+//     are shown in comments beside each array.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface Testimonial {
+  name: string;
+  location: string;   // e.g. "Owner, Kamakotiagam"
+  quote: string;
+  rating?: number;    // 1–5
+}
+
+export interface MaterialSpec {
+  label: string;      // e.g. "Concrete"
+  value: string;      // e.g. "M25 ready-mix" — VERIFY before publishing
+  icon: string;       // lucide-react icon name
+}
+
+export interface TrustHighlight {
+  label: string;      // e.g. "CMDA Approved" — VERIFY before publishing
+  icon: string;       // lucide-react icon name
+}
+
 export const company = {
   name: 'Sri Gowralaya Builders and Promoters',
   shortName: 'Sri Gowralaya',
@@ -6,9 +34,12 @@ export const company = {
   phone: '+91 98411 37507',
   phoneRaw: '919841137507',
   email: 'sreegowralaya@gmail.com',
-  address: '123, Mount Road, T. Nagar, Chennai - 600017, Tamil Nadu, India',
+  // Office location — same as the Lakshmi Nivas project (Madambakkam).
+  address: 'Plot No, 11. Parasuvanath Avenue, Gandhi Street, ALS Nagar Main Road, Madambakkam, Chennai - 600 126',
+  whatsappDefaultMsg: "Hello, I'm interested in your projects. Please share details.",
+  // Map — same as the Lakshmi Nivas project (Madambakkam).
   mapEmbedUrl:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.8080692275647!2d80.22929831482168!3d13.045347590775498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA1JzA3LjMiTiA4MMKwMTInNDIuMCJF!5e0!3m2!1sen!2sin!4v1234567890',
+    'https://www.google.com/maps/embed?pb=!3m2!1sen!2sin!4v1781419735143!5m2!1sen!2sin!6m8!1m7!1sgCDs3lx0JyjFkCKA-ONYiA!2m2!1d12.90108468331028!2d80.15402560681834!3f292.85207332505297!4f4.9640664715359435!5f0.7820865974627469',
   social: {
     youtube: 'https://www.youtube.com/@SriGowralaya',
     instagram: 'https://www.instagram.com/srigowralaya_housing/',
@@ -32,7 +63,31 @@ export const company = {
     image: '/images/CEO2.jpg',
     sgimage: '/images/CEO.jpg',
   },
+
+  // ── Trust scaffolding (EMPTY by default — fill with verified facts only) ──
+
+  // Short trust badges shown in the hero trust strip + footer.
+  // e.g. { label: 'CMDA Approved', icon: 'BadgeCheck' }
+  trustHighlights: [] as TrustHighlight[],
+
+  // Regulatory / quality approvals (TrustStrip on Home & About).
+  // e.g. { label: 'DTCP Approved Layouts', icon: 'ShieldCheck' }
+  approvals: [] as TrustHighlight[],
+
+  // Professional certifications / memberships.
+  // e.g. { label: 'ISO 9001:2015', icon: 'Award' }
+  certifications: [] as TrustHighlight[],
+
+  // "What goes into your home" spec list (MaterialSpecs section).
+  // e.g. { label: 'Concrete', value: 'M25 ready-mix', icon: 'Layers' }
+  //      { label: 'Doors', value: 'Seasoned teak wood', icon: 'DoorOpen' }
+  materials: [] as MaterialSpec[],
+
+  // Client testimonials (Testimonials section).
+  // e.g. { name: 'R. Kumar', location: 'Owner, Madambakkam', quote: '…', rating: 5 }
+  testimonials: [] as Testimonial[],
 };
 
 // Backend API URL — update this when deploying
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const rawApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+export const API_BASE_URL = rawApiUrl.replace(/\/+$/, '');

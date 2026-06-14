@@ -13,11 +13,18 @@ export default function Footer() {
     <footer className="footer" id="footer">
       <div className="footer__top container">
         <div className="footer__brand">
-          <img src="/images/logo.svg" alt={company.name} className="footer__logo" />
+          <img src="/images/logo-light.svg" alt={company.name} className="footer__logo" />
           <p className="footer__tagline">{company.tagline}</p>
           <p className="footer__description">
             Building trust, delivering excellence for over 29 years across South India.
           </p>
+          {company.trustHighlights.length > 0 && (
+            <ul className="footer__trust">
+              {company.trustHighlights.map((t) => (
+                <li key={t.label}>{t.label}</li>
+              ))}
+            </ul>
+          )}
           <div className="footer__social">
             <a href={company.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" id="footer-youtube">
               <YoutubeIcon size={20} />

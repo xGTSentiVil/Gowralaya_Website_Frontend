@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Download, Box, MapPin, Calendar, Building, Layers } from 'lucide-react';
+import { ArrowLeft, Download, Box, MapPin, Calendar, Building, Layers, HardHat, CheckCircle2, Home } from 'lucide-react';
 import { YoutubeIcon } from '../../components/icons/SocialIcons';
 import { getProjectById, getProjectThumbnail, getProjectGallery, getProjectBrochureUrl } from '../../data/projects';
 import ImageGallery from '../../components/ImageGallery/ImageGallery';
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal';
+import CtaCall from '../../components/CtaCall/CtaCall';
+import LeadForm from '../../components/LeadForm/LeadForm';
 import './ProjectDetail.css';
 
 const FALLBACK_GRADIENTS: Record<string, string> = {
@@ -75,7 +77,9 @@ export default function ProjectDetail() {
                 {project.type === 'residential' ? 'Residential' : 'Commercial'}
               </span>
               <span className={`project-detail__type project-detail__type--${project.status}`}>
-                {project.status === 'ongoing' ? '🔨 Ongoing' : '✅ Completed'}
+                {project.status === 'ongoing'
+                  ? <><HardHat size={14} /> Ongoing</>
+                  : <><CheckCircle2 size={14} /> Completed</>}
               </span>
             </div>
             <h1>{project.name}</h1>
@@ -101,6 +105,15 @@ export default function ProjectDetail() {
               {/* Quick Facts */}
               <ScrollReveal delay={100}>
                 <div className="project-detail__facts">
+                  {project.address && (
+                    <div className="project-detail__fact project-detail__fact--full">
+                      <Home size={20} />
+                      <div>
+                        <span className="project-detail__fact-label">Address</span>
+                        <span className="project-detail__fact-value">{project.address}</span>
+                      </div>
+                    </div>
+                  )}
                   <div className="project-detail__fact">
                     <Calendar size={20} />
                     <div>
@@ -141,10 +154,11 @@ export default function ProjectDetail() {
               {/* Action Buttons */}
               <ScrollReveal delay={200}>
                 <div className="project-detail__actions">
+                  <CtaCall withLabel id="detail-call-btn" />
                   {/* Brochure is always shown — downloads if PDF exists, else graceful 404 */}
                   <a
                     href={brochureUrl}
-                    className="project-detail__action"
+                    className="project-detail__action project-detail__action--primary"
                     target="_blank"
                     rel="noopener noreferrer"
                     id="download-brochure"
@@ -169,9 +183,20 @@ export default function ProjectDetail() {
               </ScrollReveal>
             </div>
 
-            {/* Map */}
+            {/* Sidebar — lead capture beside the high-value facts, then map */}
             <div className="project-detail__sidebar">
               <ScrollReveal>
+                <div className="project-detail__lead">
+                  <LeadForm
+                    variant="compact"
+                    title="Interested in this project?"
+                    subtitle={`Schedule a visit to ${project.name} or request pricing.`}
+                    defaultMessage={`I'm interested in ${project.name} (${project.location}). Please share details and schedule a site visit.`}
+                    id={`lead-${project.id}`}
+                  />
+                </div>
+              </ScrollReveal>
+              <ScrollReveal delay={100}>
                 <div className="project-detail__map-container">
                   <h3>Location</h3>
                   <div className="project-detail__map">

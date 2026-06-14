@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Download } from 'lucide-react';
+import { MapPin, Download, Building2, HardHat, CheckCircle2 } from 'lucide-react';
 import type { Project } from '../../data/projects';
 import { getProjectThumbnail, getProjectBrochureUrl } from '../../data/projects';
 import './ProjectCard.css';
@@ -39,7 +39,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               className="project-card__img-fallback"
               style={{ background: FALLBACK_GRADIENTS[project.type] }}
             >
-              <span className="project-card__icon">🏢</span>
+              <Building2 size={42} className="project-card__icon" />
               <span className="project-card__placeholder-text">{project.name}</span>
             </div>
           )}
@@ -50,7 +50,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               {project.type === 'residential' ? 'Residential' : 'Commercial'}
             </span>
             <span className={`project-card__badge project-card__badge--${project.status}`}>
-              {project.status === 'ongoing' ? '🔨 Ongoing' : '✅ Completed'}
+              {project.status === 'ongoing'
+                ? <><HardHat size={12} /> Ongoing</>
+                : <><CheckCircle2 size={12} /> Completed</>}
             </span>
           </div>
         </div>

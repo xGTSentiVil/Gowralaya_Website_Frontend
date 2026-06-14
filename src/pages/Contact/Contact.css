@@ -44,6 +44,28 @@
   border-color: #25D366;
 }
 
+/* Primary call card — strongest visual weight (primary conversion action) */
+.contact-info__card--primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.contact-info__card--primary:hover {
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+}
+
+.contact-info__card--primary .contact-info__card-icon {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.contact-info__card--primary h4,
+.contact-info__card--primary p {
+  color: #fff;
+}
+
 .contact-info__card-icon {
   display: flex;
   align-items: center;

@@ -56,6 +56,41 @@
   line-height: 1.7;
 }
 
+/* ===================== CTA BAND ===================== */
+.services-cta__inner {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.services-cta__inner h2 {
+  margin: 6px 0 10px;
+}
+
+.services-cta__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .services-cta__inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .services-cta__actions {
+    align-items: stretch;
+  }
+
+  .services-cta__actions .cta-call,
+  .services-cta__actions .cta-ghost {
+    justify-content: center;
+  }
+}
+
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 1024px) {
   .services-grid__items {

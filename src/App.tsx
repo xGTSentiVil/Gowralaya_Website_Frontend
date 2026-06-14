@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
+import StickyCallBar from './components/StickyCallBar/StickyCallBar';
 import Home from './pages/Home/Home';
 import About from './pages/About/About';
 import Services from './pages/Services/Services';
@@ -34,6 +35,7 @@ function AppContent() {
         </Routes>
       </main>
       <Footer />
+      <StickyCallBar />
     </>
   );
 }

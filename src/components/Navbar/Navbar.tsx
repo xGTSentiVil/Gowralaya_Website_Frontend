@@ -30,10 +30,14 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`} id="main-navbar">
+    <nav
+      className={`navbar ${isScrolled ? 'navbar--scrolled' : ''} ${isMobileOpen ? 'navbar--menu-open' : ''}`}
+      id="main-navbar"
+    >
       <div className="navbar__container container">
         <Link to="/" className="navbar__logo" id="nav-logo">
-          <img src="/images/logo.svg" alt={company.name} />
+          {/* Light logo over the dark hero (transparent navbar); full-colour logo once scrolled onto the cream bar */}
+          <img src={isScrolled ? '/images/logo.svg' : '/images/logo-light.svg'} alt={company.name} />
         </Link>
 
         <div className={`navbar__links ${isMobileOpen ? 'navbar__links--open' : ''}`}>
@@ -49,7 +53,7 @@ export default function Navbar() {
           ))}
           <a href={`tel:${company.phone}`} className="navbar__cta" id="nav-call-btn">
             <Phone size={16} />
-            <span>Call Us</span>
+            <span>Call Now</span>
           </a>
         </div>
 

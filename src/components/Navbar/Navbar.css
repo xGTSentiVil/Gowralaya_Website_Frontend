@@ -101,6 +101,25 @@
   color: white;
 }
 
+/* Over the dark hero (not scrolled) the links sit on a dark image — make them light.
+   Scoped to desktop; on mobile the links live in a cream off-canvas panel. */
+@media (min-width: 769px) {
+  .navbar:not(.navbar--scrolled) .navbar__link {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .navbar:not(.navbar--scrolled) .navbar__link:hover,
+  .navbar:not(.navbar--scrolled) .navbar__link--active {
+    color: #fff;
+  }
+}
+
+/* Hamburger sits on the dark hero too — keep it light until the bar turns cream
+   (scrolled) or the cream drawer opens (menu-open). */
+.navbar:not(.navbar--scrolled):not(.navbar--menu-open) .navbar__toggle {
+  color: #fff;
+}
+
 .navbar__toggle {
   display: none;
   background: none;

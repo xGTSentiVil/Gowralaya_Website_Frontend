@@ -1,16 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80" viewBox="0 0 200 80">
-  <defs>
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#C9A84C"/>
-      <stop offset="50%" style="stop-color:#E8D5A0"/>
-      <stop offset="100%" style="stop-color:#C9A84C"/>
-    </linearGradient>
-  </defs>
-  <!-- SG Monogram -->
-  <text x="10" y="52" font-family="Georgia, serif" font-size="42" font-weight="700" fill="url(#goldGrad)">SG</text>
-  <!-- Line -->
-  <line x1="75" y1="18" x2="75" y2="62" stroke="#C9A84C" stroke-width="1.5" opacity="0.5"/>
-  <!-- Company name -->
-  <text x="85" y="32" font-family="Georgia, serif" font-size="11" font-weight="600" fill="#3C2415" letter-spacing="1">SRI GOWRALAYA</text>
-  <text x="85" y="50" font-family="Arial, sans-serif" font-size="8" fill="#6B4C3B" letter-spacing="2">BUILDERS &amp; PROMOTERS</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="80" viewBox="0 0 330 80" fill="none">
+  <!-- House mark: two overlapping pitched roofs (brown + gold) -->
+  <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M10 44 L26 26 L42 44" stroke="#3C2415" stroke-width="6"/>
+    <path d="M32 44 L48 22 L64 44" stroke="#C9A84C" stroke-width="6"/>
+    <path d="M17 45 V60 H35 V45" stroke="#3C2415" stroke-width="4"/>
+    <path d="M39 45 V60 H57 V45" stroke="#C9A84C" stroke-width="4"/>
+  </g>
+  <rect x="23" y="49" width="6" height="6" rx="1.2" fill="#3C2415"/>
+  <rect x="45" y="49" width="6" height="6" rx="1.2" fill="#C9A84C"/>
+  <!-- Wordmark -->
+  <text x="82" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="700" fill="#B8960B" letter-spacing="0.3">SRI GOWRALAYA</text>
+  <text x="83" y="58" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#3C2415" letter-spacing="2">BUILDERS AND PROMOTERS</text>
 </svg>

@@ -1,6 +1,9 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { services } from '../../data/services';
 import ServiceCard from '../../components/ServiceCard/ServiceCard';
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal';
+import CtaCall from '../../components/CtaCall/CtaCall';
 import './Services.css';
 
 export default function Services() {
@@ -68,6 +71,27 @@ export default function Services() {
               </ScrollReveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Conversion CTA band */}
+      <section className="services-cta section bg-dark" id="services-cta">
+        <div className="container">
+          <ScrollReveal>
+            <div className="services-cta__inner">
+              <div>
+                <p className="eyebrow eyebrow--on-dark">Not sure where to start?</p>
+                <h2>Talk to an engineer, not a salesperson.</h2>
+                <p>Tell us what you're planning and we'll point you in the right direction — honestly.</p>
+              </div>
+              <div className="services-cta__actions">
+                <CtaCall withLabel id="services-call-btn" />
+                <Link to="/contact" className="cta-ghost cta-ghost--on-dark" id="services-contact-btn">
+                  Request a callback <ArrowRight size={18} />
+                </Link>
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

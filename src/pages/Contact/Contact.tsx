@@ -1,6 +1,6 @@
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { company } from '../../data/company';
-import ContactForm from '../../components/ContactForm/ContactForm';
+import LeadForm from '../../components/LeadForm/LeadForm';
 import SocialIcons from '../../components/SocialIcons/SocialIcons';
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal';
 import './Contact.css';
@@ -37,12 +37,12 @@ export default function Contact() {
 
               <ScrollReveal delay={100}>
                 <div className="contact-info__cards">
-                  <a href={`tel:${company.phone}`} className="contact-info__card" id="contact-phone">
+                  <a href={`tel:${company.phone}`} className="contact-info__card contact-info__card--primary" id="contact-phone">
                     <div className="contact-info__card-icon">
                       <Phone size={22} />
                     </div>
                     <div>
-                      <h4>Call Us</h4>
+                      <h4>Call Us Now</h4>
                       <p>{company.phone}</p>
                     </div>
                   </a>
@@ -91,11 +91,12 @@ export default function Contact() {
             <div className="contact-form-wrapper">
               <ScrollReveal>
                 <div className="contact-form-card">
-                  <h3>Send Us a Message</h3>
-                  <p className="contact-form-card__subtitle">
-                    Fill in your details and we'll get back to you via WhatsApp
-                  </p>
-                  <ContactForm />
+                  <LeadForm
+                    variant="full"
+                    title="Send Us a Message"
+                    subtitle="Fill in your details and we'll get back to you via WhatsApp."
+                    id="contact-lead-form"
+                  />
                 </div>
               </ScrollReveal>
             </div>

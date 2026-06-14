@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="80" viewBox="0 0 330 80" fill="none">
+  <!-- House mark: two overlapping pitched roofs (cream + gold) for dark backgrounds -->
+  <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M10 44 L26 26 L42 44" stroke="#FDF8F0" stroke-width="6"/>
+    <path d="M32 44 L48 22 L64 44" stroke="#E8D5A0" stroke-width="6"/>
+    <path d="M17 45 V60 H35 V45" stroke="#FDF8F0" stroke-width="4"/>
+    <path d="M39 45 V60 H57 V45" stroke="#E8D5A0" stroke-width="4"/>
+  </g>
+  <rect x="23" y="49" width="6" height="6" rx="1.2" fill="#FDF8F0"/>
+  <rect x="45" y="49" width="6" height="6" rx="1.2" fill="#E8D5A0"/>
+  <!-- Wordmark -->
+  <text x="82" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="700" fill="#E8D5A0" letter-spacing="0.3">SRI GOWRALAYA</text>
+  <text x="83" y="58" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#FDF8F0" letter-spacing="2">BUILDERS AND PROMOTERS</text>
+</svg>

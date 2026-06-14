@@ -73,8 +73,10 @@
 }
 
 .project-detail__type {
-  display: inline-block;
-  padding: 4px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
   border-radius: var(--radius-full);
   font-size: 0.8rem;
   font-weight: 600;
@@ -156,6 +158,16 @@
   gap: 12px;
 }
 
+/* Full-width row inside the 2-col facts grid (used for the long address) */
+.project-detail__fact--full {
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.project-detail__fact--full svg { margin-top: 2px; }
+
 .project-detail__fact svg {
   color: var(--gold);
   flex-shrink: 0;
@@ -193,36 +205,68 @@
   font-weight: 600;
   font-size: 0.9rem;
   transition: all var(--transition-base);
-  background: var(--gold);
-  color: white;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-color);
 }
 
 .project-detail__action:hover {
-  background: var(--gold-hover);
+  border-color: var(--gold);
+  color: var(--gold-hover);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-gold);
-  color: white;
+}
+
+/* Brochure — prominent dark fill, distinct from the gold Call Now button */
+.project-detail__action--primary {
+  background: var(--bg-dark);
+  color: var(--gold-light);
+  border-color: var(--bg-dark);
+}
+
+.project-detail__action--primary:hover {
+  background: var(--bg-dark-secondary);
+  color: var(--gold-light);
+  border-color: var(--bg-dark-secondary);
+  box-shadow: var(--shadow-md);
 }
 
 .project-detail__action--youtube {
   background: #FF0000;
+  color: #fff;
+  border-color: #FF0000;
 }
 
 .project-detail__action--youtube:hover {
   background: #CC0000;
+  color: #fff;
+  border-color: #CC0000;
   box-shadow: 0 4px 20px rgba(255, 0, 0, 0.25);
 }
 
 .project-detail__action--3d {
   background: var(--text-primary);
+  color: #fff;
+  border-color: var(--text-primary);
 }
 
 .project-detail__action--3d:hover {
   background: #1a1a1a;
+  color: #fff;
+  border-color: #1a1a1a;
   box-shadow: var(--shadow-md);
 }
 
-/* Sidebar / Map */
+/* Sidebar — lead form + map */
+.project-detail__sidebar {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+}
+
+.project-detail__lead {
+  margin-bottom: 28px;
+}
+
 .project-detail__map-container h3 {
   font-size: 1.1rem;
   margin-bottom: 16px;
@@ -248,6 +292,10 @@
   .project-detail__grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .project-detail__sidebar {
+    position: static;
   }
 }
 
