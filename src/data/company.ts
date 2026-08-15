@@ -9,9 +9,18 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface Testimonial {
+  /** Client's name. LEAVE EMPTY until confirmed — empty entries are not rendered. */
   name: string;
-  location: string;   // e.g. "Owner, Kamakotiagam"
+  /** Property they purchased, e.g. "Lakshmi Nivas, Madambakkam" */
+  property: string;
+  /** Their words. LEAVE EMPTY until confirmed — empty entries are not rendered. */
   quote: string;
+  /** Photo in /public/images/testimonials */
+  photo: string;
+  /** Optional video testimonial in /public/videos/testimonials */
+  videoUrl?: string;
+  /** Links the testimonial to a project id so it shows on that project's page. */
+  projectId?: string;
   rating?: number;    // 1–5
 }
 
@@ -83,9 +92,68 @@ export const company = {
   //      { label: 'Doors', value: 'Seasoned teak wood', icon: 'DoorOpen' }
   materials: [] as MaterialSpec[],
 
-  // Client testimonials (Testimonials section).
-  // e.g. { name: 'R. Kumar', location: 'Owner, Madambakkam', quote: '…', rating: 5 }
-  testimonials: [] as Testimonial[],
+  // ───────────────────────────────────────────────────────────────────────────
+  // CLIENT TESTIMONIALS  ►► ACTION NEEDED: fill in `name` and `quote` below.
+  //
+  // The photos and videos are already wired up and working. Each entry stays
+  // COMPLETELY HIDDEN until BOTH its `name` and `quote` are filled in, so the
+  // section shows nothing until you add the real words — nothing invented ships.
+  //
+  // Just type the client's name and what they said between the quote marks:
+  //     name:  'R. Kumar',
+  //     quote: 'They handed over on time and the finish quality was excellent.',
+  //
+  // Optionally add  rating: 5  (1–5 stars) to any entry.
+  // All six purchased at Lakshmi Nivas, Madambakkam.
+  // Clients 3, 4 and 6 also have a video testimonial (already linked).
+  // ───────────────────────────────────────────────────────────────────────────
+  testimonials: [
+    {
+      name: '',
+      quote: '',
+      property: 'Lakshmi Nivas, Madambakkam',
+      projectId: 'LakshmiNivas',
+      photo: '/images/testimonials/Client1.webp',
+    },
+    {
+      name: '',
+      quote: '',
+      property: 'Lakshmi Nivas, Madambakkam',
+      projectId: 'LakshmiNivas',
+      photo: '/images/testimonials/Client2.webp',
+    },
+    {
+      name: '',
+      quote: '',
+      property: 'Lakshmi Nivas, Madambakkam',
+      projectId: 'LakshmiNivas',
+      photo: '/images/testimonials/Client3.webp',
+      videoUrl: '/videos/testimonials/client3.mp4',
+    },
+    {
+      name: '',
+      quote: '',
+      property: 'Lakshmi Nivas, Madambakkam',
+      projectId: 'LakshmiNivas',
+      photo: '/images/testimonials/Client4.webp',
+      videoUrl: '/videos/testimonials/client4.mp4',
+    },
+    {
+      name: '',
+      quote: '',
+      property: 'Lakshmi Nivas, Madambakkam',
+      projectId: 'LakshmiNivas',
+      photo: '/images/testimonials/Client5.webp',
+    },
+    {
+      name: '',
+      quote: '',
+      property: 'Lakshmi Nivas, Madambakkam',
+      projectId: 'LakshmiNivas',
+      photo: '/images/testimonials/Client6.webp',
+      videoUrl: '/videos/testimonials/client6.mp4',
+    },
+  ] as Testimonial[],
 };
 
 // Backend API URL — update this when deploying

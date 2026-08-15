@@ -1,37 +1,6 @@
-/* ===================== PAGE HERO (shared) ===================== */
-.page-hero {
-  position: relative;
-  padding: 160px 0 80px;
-  text-align: center;
-  overflow: hidden;
-}
-
-.page-hero__bg {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #3C2415 0%, #5C3D2E 50%, #8B7355 100%);
-}
-
-.page-hero__content {
-  position: relative;
-  z-index: 2;
-}
-
-.page-hero h1 {
-  color: white;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  margin-bottom: 12px;
-}
-
-.page-hero__tagline {
-  font-family: var(--font-accent);
-  font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.page-hero .section-subtitle {
-  color: var(--gold-light);
-}
+/* NOTE: the shared .page-hero styles now live in styles/index.css — they are used
+   by About, Services, Projects and Contact, and each route is a separate CSS
+   chunk, so they must be global. */
 
 /* ===================== ABOUT CONTENT ===================== */
 .about-content__grid {
@@ -146,9 +115,5 @@
   .about-stats__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
-  }
-
-  .page-hero {
-    padding: 140px 0 60px;
   }
 }

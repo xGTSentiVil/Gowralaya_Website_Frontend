@@ -1,9 +1,18 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Download, Box, MapPin, Calendar, Building, Layers, HardHat, CheckCircle2, Home } from 'lucide-react';
+import { ArrowLeft, Download, Box, MapPin, Calendar, Building, Layers, Home, CalendarClock } from 'lucide-react';
 import { YoutubeIcon } from '../../components/icons/SocialIcons';
-import { getProjectById, getProjectThumbnail, getProjectGallery, getProjectBrochureUrl } from '../../data/projects';
-import ImageGallery from '../../components/ImageGallery/ImageGallery';
+import { company } from '../../data/company';
+import {
+  getProjectById,
+  getProjectThumbnail,
+  getProjectBrochureUrl,
+  getProjectYearLabel,
+  getProjectKindLabel,
+} from '../../data/projects';
+import ProjectMedia from '../../components/ProjectMedia/ProjectMedia';
+import ProjectStatusTag from '../../components/ProjectStatusTag/ProjectStatusTag';
+import Testimonials from '../../components/Testimonials/Testimonials';
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal';
 import CtaCall from '../../components/CtaCall/CtaCall';
 import LeadForm from '../../components/LeadForm/LeadForm';
@@ -55,11 +64,33 @@ export default function ProjectDetail() {
     );
   }
 
-  const gallery = getProjectGallery(project);
   const brochureUrl = getProjectBrochureUrl(project);
-  const yearLabel = project.status === 'ongoing'
-    ? `Expected ${project.completedYear}`
-    : `Completed ${project.completedYear}`;
+  const yearLabel = getProjectYearLabel(project);
+  const isUpcoming = project.status === 'upcoming';
+  const isSoldOut = project.status === 'sold-out';
+
+  // Testimonials are shown on the project the reviewers actually bought in.
+  const projectTestimonials = company.testimonials.filter(
+    (t) => t.projectId === project.id && t.name && t.quote
+  );
+
+  const leadCopy = isUpcoming
+    ? {
+        title: 'Register your interest',
+        subtitle: 'Be first to receive layouts, pricing and launch offers.',
+        message: `I'd like to register my interest in ${project.name} (${project.location}).`,
+      }
+    : isSoldOut
+      ? {
+          title: 'Like what you see?',
+          subtitle: `This one is fully sold, but we're building more. Tell us what you're looking for.`,
+          message: `I saw ${project.name} and I'm interested in something similar. Please share what's available.`,
+        }
+      : {
+          title: 'Interested in this project?',
+          subtitle: `Schedule a visit to ${project.name} or request pricing.`,
+          message: `I'm interested in ${project.name} (${project.location}). Please share details and schedule a site visit.`,
+        };
 
   return (
     <div className="project-detail" id={`project-${project.id}`}>
@@ -73,14 +104,8 @@ export default function ProjectDetail() {
           </Link>
           <div className="project-detail__hero-text">
             <div className="project-detail__hero-badges">
-              <span className={`project-detail__type project-detail__type--${project.type}`}>
-                {project.type === 'residential' ? 'Residential' : 'Commercial'}
-              </span>
-              <span className={`project-detail__type project-detail__type--${project.status}`}>
-                {project.status === 'ongoing'
-                  ? <><HardHat size={14} /> Ongoing</>
-                  : <><CheckCircle2 size={14} /> Completed</>}
-              </span>
+              <span className="project-detail__type">{getProjectKindLabel(project)}</span>
+              <ProjectStatusTag status={project.status} size="md" onImage />
             </div>
             <h1>{project.name}</h1>
             <div className="project-detail__location-hero">
@@ -97,12 +122,12 @@ export default function ProjectDetail() {
           <div className="project-detail__grid">
             <div className="project-detail__main">
               <ScrollReveal>
-                <h2>About This Project</h2>
+                <h2>{isUpcoming ? 'About This Development' : 'About This Project'}</h2>
                 <div className="gold-line" style={{ margin: '12px 0 24px' }} />
                 <p className="project-detail__description">{project.description}</p>
               </ScrollReveal>
 
-              {/* Quick Facts */}
+              {/* Quick Facts — only rows that apply to this property */}
               <ScrollReveal delay={100}>
                 <div className="project-detail__facts">
                   {project.address && (
@@ -114,15 +139,26 @@ export default function ProjectDetail() {
                       </div>
                     </div>
                   )}
-                  <div className="project-detail__fact">
-                    <Calendar size={20} />
-                    <div>
-                      <span className="project-detail__fact-label">
-                        {project.status === 'ongoing' ? 'Expected Completion' : 'Completed'}
-                      </span>
-                      <span className="project-detail__fact-value">{yearLabel}</span>
+                  {yearLabel && (
+                    <div className="project-detail__fact">
+                      <Calendar size={20} />
+                      <div>
+                        <span className="project-detail__fact-label">
+                          {project.status === 'available' ? 'Expected Completion' : 'Completed'}
+                        </span>
+                        <span className="project-detail__fact-value">{yearLabel}</span>
+                      </div>
                     </div>
-                  </div>
+                  )}
+                  {isUpcoming && (
+                    <div className="project-detail__fact">
+                      <CalendarClock size={20} />
+                      <div>
+                        <span className="project-detail__fact-label">Status</span>
+                        <span className="project-detail__fact-value">Launching soon</span>
+                      </div>
+                    </div>
+                  )}
                   <div className="project-detail__fact">
                     <MapPin size={20} />
                     <div>
@@ -155,24 +191,31 @@ export default function ProjectDetail() {
               <ScrollReveal delay={200}>
                 <div className="project-detail__actions">
                   <CtaCall withLabel id="detail-call-btn" />
-                  {/* Brochure is always shown — downloads if PDF exists, else graceful 404 */}
-                  <a
-                    href={brochureUrl}
-                    className="project-detail__action project-detail__action--primary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    id="download-brochure"
-                    download
-                  >
-                    <Download size={18} />
-                    Download Brochure
-                  </a>
-                  {project.youtubeUrl && (
-                    <a href={project.youtubeUrl} className="project-detail__action project-detail__action--youtube" target="_blank" rel="noopener noreferrer" id="watch-youtube">
-                      <YoutubeIcon size={18} />
-                      Watch Walkthrough
+                  {brochureUrl && (
+                    <a
+                      href={brochureUrl}
+                      className="project-detail__action project-detail__action--primary"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      id="download-brochure"
+                      download
+                    >
+                      <Download size={18} />
+                      Download Brochure
                     </a>
                   )}
+                  {project.videos?.map((video) => (
+                    <a
+                      key={video.url}
+                      href={video.url}
+                      className="project-detail__action project-detail__action--youtube"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <YoutubeIcon size={18} />
+                      {video.label}
+                    </a>
+                  ))}
                   {project.model3dUrl && (
                     <a href={project.model3dUrl} className="project-detail__action project-detail__action--3d" target="_blank" rel="noopener noreferrer" id="view-3d">
                       <Box size={18} />
@@ -189,43 +232,50 @@ export default function ProjectDetail() {
                 <div className="project-detail__lead">
                   <LeadForm
                     variant="compact"
-                    title="Interested in this project?"
-                    subtitle={`Schedule a visit to ${project.name} or request pricing.`}
-                    defaultMessage={`I'm interested in ${project.name} (${project.location}). Please share details and schedule a site visit.`}
+                    title={leadCopy.title}
+                    subtitle={leadCopy.subtitle}
+                    defaultMessage={leadCopy.message}
                     id={`lead-${project.id}`}
                   />
                 </div>
               </ScrollReveal>
-              <ScrollReveal delay={100}>
-                <div className="project-detail__map-container">
-                  <h3>Location</h3>
-                  <div className="project-detail__map">
-                    <iframe
-                      src={project.mapEmbedUrl}
-                      width="100%"
-                      height="300"
-                      style={{ border: 0, borderRadius: '8px' }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      title={`Map of ${project.name}`}
-                    />
+              {project.mapEmbedUrl && (
+                <ScrollReveal delay={100}>
+                  <div className="project-detail__map-container">
+                    <h3>Location</h3>
+                    <div className="project-detail__map">
+                      <iframe
+                        src={project.mapEmbedUrl}
+                        width="100%"
+                        height="300"
+                        style={{ border: 0, borderRadius: '8px' }}
+                        allowFullScreen
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        title={`Map of ${project.name}`}
+                      />
+                    </div>
                   </div>
-                </div>
-              </ScrollReveal>
+                </ScrollReveal>
+              )}
             </div>
           </div>
 
-          {/* Image Gallery */}
+          {/* Media — photos / renders / plans / construction progress */}
           <ScrollReveal delay={100}>
-            <div className="project-detail__gallery">
-              <h2>Project Gallery</h2>
-              <div className="gold-line" style={{ margin: '12px 0 32px' }} />
-              <ImageGallery images={gallery} projectName={project.name} />
-            </div>
+            <ProjectMedia project={project} />
           </ScrollReveal>
         </div>
       </section>
+
+      {/* Owners of this project, in their own words — point-of-decision proof */}
+      {projectTestimonials.length > 0 && (
+        <Testimonials
+          items={projectTestimonials}
+          eyebrow="Owner Reviews"
+          heading={`What ${project.name} owners say`}
+        />
+      )}
     </div>
   );
 }

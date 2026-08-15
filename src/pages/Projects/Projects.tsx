@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
-import { LayoutGrid, Home as HomeIcon, Building2, HardHat, CheckCircle2 } from 'lucide-react';
+import { LayoutGrid, Home as HomeIcon, Building2, CalendarClock, KeyRound, CheckCircle2 } from 'lucide-react';
 import { projects } from '../../data/projects';
 import type { ProjectType, ProjectStatus } from '../../data/projects';
 import ProjectCard from '../../components/ProjectCard/ProjectCard';
@@ -16,17 +16,26 @@ export default function Projects() {
   const filteredProjects = (() => {
     if (filter === 'all') return projects;
     if (filter === 'residential' || filter === 'commercial') return projects.filter((p) => p.type === filter);
-    if (filter === 'ongoing' || filter === 'completed') return projects.filter((p) => p.status === filter);
-    return projects;
+    return projects.filter((p) => p.status === filter);
   })();
 
-  const filters: { key: FilterType; label: string; Icon: ComponentType<{ size?: number }> }[] = [
+  // Only offer status filters that actually match something, so no filter dead-ends.
+  const allFilters: { key: FilterType; label: string; Icon: ComponentType<{ size?: number }> }[] = [
     { key: 'all',         label: 'All Projects', Icon: LayoutGrid },
+    { key: 'available',   label: 'Available',    Icon: KeyRound },
+    { key: 'upcoming',    label: 'Upcoming',     Icon: CalendarClock },
+    { key: 'sold-out',    label: 'Sold Out',     Icon: CheckCircle2 },
     { key: 'residential', label: 'Residential',  Icon: HomeIcon },
     { key: 'commercial',  label: 'Commercial',   Icon: Building2 },
-    { key: 'ongoing',     label: 'Ongoing',      Icon: HardHat },
-    { key: 'completed',   label: 'Completed',    Icon: CheckCircle2 },
   ];
+
+  const filters = allFilters.filter((f) => {
+    if (f.key === 'all') return true;
+    if (f.key === 'residential' || f.key === 'commercial') {
+      return projects.some((p) => p.type === f.key);
+    }
+    return projects.some((p) => p.status === f.key);
+  });
 
   return (
     <div className="projects-page" id="projects-page">
@@ -36,7 +45,7 @@ export default function Projects() {
         <div className="container page-hero__content">
           <p className="section-subtitle">Our Work</p>
           <h1>Our Projects</h1>
-          <p className="page-hero__tagline">Explore our portfolio of completed and ongoing constructions</p>
+          <p className="page-hero__tagline">Homes we've delivered, homes you can still buy into, and what's coming next</p>
         </div>
       </section>
 

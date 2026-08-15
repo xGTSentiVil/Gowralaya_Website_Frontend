@@ -167,7 +167,9 @@ input, textarea {
   border-radius: 2px;
 }
 
-.section-header p {
+/* :not(.eyebrow) — the eyebrow is also a <p> here, and this rule's `margin: 0 auto`
+   would otherwise centre it and wipe out its own bottom margin. */
+.section-header p:not(.eyebrow) {
   font-family: var(--font-accent);
   font-size: 1.2rem;
   color: var(--text-muted);
@@ -221,8 +223,12 @@ input, textarea {
 }
 
 /* ---- Editorial label (eyebrow) ---- */
+/* Block-level flex (not inline-flex): `.section-header h2` is inline-block, so an
+   inline-level eyebrow would sit on the SAME LINE as the heading. `fit-content`
+   keeps the rule + text hugging the label. */
 .eyebrow {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   gap: 10px;
   font-family: var(--font-body);
@@ -239,11 +245,16 @@ input, textarea {
   width: 28px;
   height: 2px;
   background: var(--gold);
-  display: inline-block;
+  flex-shrink: 0;
 }
 
 .eyebrow--on-dark { color: var(--gold-light); }
-.eyebrow--center { justify-content: center; }
+
+/* Centred variant: auto margins, since the box is shrink-wrapped */
+.eyebrow--center {
+  margin-left: auto;
+  margin-right: auto;
+}
 
 /* ---- Primary "Call Now" CTA (canonical conversion button) ---- */
 .cta-call {
@@ -371,6 +382,68 @@ input, textarea {
 
 .trust-badge svg { color: var(--gold-hover); flex-shrink: 0; }
 
+/* ---- Shared page hero (About / Services / Projects / Contact) ----
+   Global because each route now ships its own CSS chunk. */
+.page-hero {
+  position: relative;
+  padding: 160px 0 80px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #3C2415 0%, #5C3D2E 50%, #8B7355 100%);
+}
+
+.page-hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+.page-hero h1 {
+  color: white;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  margin-bottom: 12px;
+}
+
+.page-hero__tagline {
+  font-family: var(--font-accent);
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.page-hero .section-subtitle,
+.page-hero .eyebrow {
+  color: var(--gold-light);
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 140px 0 60px;
+  }
+}
+
+/* ---- Card grid alignment ----
+   Cards are wrapped in ScrollReveal's `.reveal` div. The grid stretches that
+   wrapper, but the card inside must fill it too — otherwise cards in the same
+   row end at different heights whenever their text differs in length. */
+.services-grid__items > *,
+.projects-grid > *,
+.home-projects__grid > *,
+.testimonials__grid > *,
+.about-values__grid > * {
+  height: 100%;
+}
+
+.services-grid__items .service-card,
+.projects-grid .project-card,
+.home-projects__grid .project-card,
+.about-values__grid .about-values__card {
+  height: 100%;
+}
+
 /* ---- Editorial section header (left-aligned variant) ---- */
 .section-header--left {
   text-align: left;
@@ -382,6 +455,11 @@ input, textarea {
 .section-header--left h2::after {
   margin-left: 0;
   margin-right: auto;
+}
+
+/* Left variant: the sub-heading hugs the left edge too, not auto-centred */
+.section-header--left p:not(.eyebrow) {
+  margin-left: 0;
 }
 
 /* ---- Animations ---- */

@@ -1,5 +1,5 @@
-import type { LucideIcon } from 'lucide-react';
-import * as Icons from 'lucide-react';
+import { Check, Wrench } from 'lucide-react';
+import { getIcon } from '../icons/registry';
 import './ServiceCard.css';
 
 interface ServiceCardProps {
@@ -11,7 +11,7 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({ title, description, icon, features }: ServiceCardProps) {
-  const IconComponent: LucideIcon = (Icons as unknown as Record<string, LucideIcon>)[icon] || Icons.Wrench;
+  const IconComponent = getIcon(icon, Wrench);
 
   return (
     <div className="service-card" id={`service-${title.toLowerCase().replace(/\s+/g, '-')}`}>
@@ -23,7 +23,7 @@ export default function ServiceCard({ title, description, icon, features }: Serv
       <ul className="service-card__features">
         {features.map((feature, i) => (
           <li key={i}>
-            <Icons.Check size={14} />
+            <Check size={14} />
             <span>{feature}</span>
           </li>
         ))}

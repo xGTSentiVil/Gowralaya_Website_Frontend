@@ -1,26 +1,25 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Download, Building2, HardHat, CheckCircle2 } from 'lucide-react';
+import { MapPin, Download, Home as HomeIcon } from 'lucide-react';
 import type { Project } from '../../data/projects';
-import { getProjectThumbnail, getProjectBrochureUrl } from '../../data/projects';
+import {
+  getProjectThumbnail,
+  getProjectBrochureUrl,
+  getProjectYearLabel,
+  getProjectKindLabel,
+} from '../../data/projects';
+import ProjectStatusTag from '../ProjectStatusTag/ProjectStatusTag';
 import './ProjectCard.css';
 
 interface ProjectCardProps {
   project: Project;
 }
 
-// Fallback gradient when no thumbnail image exists yet
-const FALLBACK_GRADIENTS: Record<string, string> = {
-  residential: 'linear-gradient(135deg, #8B7355 0%, #6B4C3B 100%)',
-  commercial:  'linear-gradient(135deg, #5C3D2E 0%, #3C2415 100%)',
-};
-
 export default function ProjectCard({ project }: ProjectCardProps) {
   const thumbnailSrc = getProjectThumbnail(project);
   const [imgFailed, setImgFailed] = useState(thumbnailSrc === null);
   const brochureUrl = getProjectBrochureUrl(project);
-
-  const yearLabel = project.status === 'ongoing' ? 'Expected ' + project.completedYear : 'Completed ' + project.completedYear;
+  const yearLabel = getProjectYearLabel(project);
 
   return (
     <div className="project-card" id={`project-card-${project.id}`}>
@@ -32,28 +31,25 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               src={thumbnailSrc!}
               alt={project.name}
               className="project-card__img"
+              loading="lazy"
               onError={() => setImgFailed(true)}
             />
           ) : (
-            <div
-              className="project-card__img-fallback"
-              style={{ background: FALLBACK_GRADIENTS[project.type] }}
-            >
-              <Building2 size={42} className="project-card__icon" />
-              <span className="project-card__placeholder-text">{project.name}</span>
+            /* No photography yet (pre-launch) — a branded panel rather than a broken box */
+            <div className="project-card__img-fallback">
+              <HomeIcon size={40} className="project-card__icon" />
+              <span className="project-card__placeholder-text">
+                {project.status === 'upcoming' ? 'Launching soon' : project.name}
+              </span>
             </div>
           )}
 
           {/* Badges */}
           <div className="project-card__badges">
             <span className={`project-card__badge project-card__badge--${project.type}`}>
-              {project.type === 'residential' ? 'Residential' : 'Commercial'}
+              {getProjectKindLabel(project)}
             </span>
-            <span className={`project-card__badge project-card__badge--${project.status}`}>
-              {project.status === 'ongoing'
-                ? <><HardHat size={12} /> Ongoing</>
-                : <><CheckCircle2 size={12} /> Completed</>}
-            </span>
+            <ProjectStatusTag status={project.status} onImage />
           </div>
         </div>
       </Link>
@@ -71,22 +67,24 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.description.substring(0, 120)}...
         </p>
         <div className="project-card__footer">
-          <span className="project-card__year">{yearLabel}</span>
+          <span className="project-card__year">{yearLabel ?? ''}</span>
           <div className="project-card__actions">
-            <a
-              href={brochureUrl}
-              className="project-card__brochure"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Download Brochure"
-              onClick={(e) => e.stopPropagation()}
-              id={`brochure-${project.id}`}
-            >
-              <Download size={14} />
-              Brochure
-            </a>
+            {brochureUrl && (
+              <a
+                href={brochureUrl}
+                className="project-card__brochure"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Download Brochure"
+                onClick={(e) => e.stopPropagation()}
+                id={`brochure-${project.id}`}
+              >
+                <Download size={14} />
+                Brochure
+              </a>
+            )}
             <Link to={`/projects/${project.id}`} className="project-card__cta">
-              View Details →
+              {project.status === 'upcoming' ? 'Register Interest →' : 'View Details →'}
             </Link>
           </div>
         </div>

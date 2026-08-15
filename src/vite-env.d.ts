@@ -6,8 +6,12 @@ declare module 'virtual:project-images' {
   export interface ProjectImageEntry {
     /** /images/projects/<id>/ThumbNail.<ext>  — null when the file is missing */
     thumbnail: string | null;
-    /** All other images in the folder, sorted alphabetically */
+    /** All other images in the folder root, naturally sorted */
     gallery: string[];
+    /** Named sub-folder sets, e.g. { construction: [...], renders: [...], plans: [...] } */
+    sets: Record<string, string[]>;
+    /** Site videos from public/videos/projects/<id>/ */
+    videos: string[];
   }
 
   const projectImages: Record<string, ProjectImageEntry>;

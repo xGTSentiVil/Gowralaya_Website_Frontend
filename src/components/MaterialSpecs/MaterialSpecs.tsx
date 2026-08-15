@@ -1,5 +1,5 @@
-import type { LucideIcon } from 'lucide-react';
-import * as Icons from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
+import { getIcon } from '../icons/registry';
 import type { MaterialSpec } from '../../data/company';
 import './MaterialSpecs.css';
 
@@ -17,8 +17,7 @@ export default function MaterialSpecs({ items }: MaterialSpecsProps) {
   return (
     <div className="material-specs">
       {items.map((spec) => {
-        const Icon: LucideIcon =
-          (Icons as unknown as Record<string, LucideIcon>)[spec.icon] || Icons.CheckCircle2;
+        const Icon = getIcon(spec.icon, CheckCircle2);
         return (
           <div className="material-specs__item" key={spec.label}>
             <div className="material-specs__icon">

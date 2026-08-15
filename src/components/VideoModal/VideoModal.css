@@ -1,0 +1,60 @@
+.vmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(42, 26, 14, 0.92);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.2s ease;
+}
+
+.vmodal__inner {
+  width: min(880px, 100%);
+}
+
+.vmodal__player {
+  width: 100%;
+  max-height: 78vh;
+  border-radius: var(--radius-md);
+  background: #000;
+  box-shadow: var(--shadow-lg);
+}
+
+.vmodal__caption {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+  color: var(--text-on-dark);
+}
+
+.vmodal__caption strong {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+.vmodal__caption span {
+  font-size: 0.88rem;
+  color: var(--text-on-dark-muted);
+}
+
+.vmodal__close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transition: background var(--transition-fast);
+}
+
+.vmodal__close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

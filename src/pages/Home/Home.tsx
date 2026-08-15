@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarCheck, ShieldCheck, Hammer, Handshake, Phone } from 'lucide-react';
 import { company } from '../../data/company';
-import { projects } from '../../data/projects';
+import { projects, getProjectThumbnail } from '../../data/projects';
 import StatCard from '../../components/StatCard/StatCard';
 import ProjectCard from '../../components/ProjectCard/ProjectCard';
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal';
@@ -14,14 +14,29 @@ import heroImg from '../../assets/hero.png';
 import './Home.css';
 
 export default function Home() {
-  const featuredProjects = projects.slice(0, 3);
+  // Lead the homepage with our strongest visuals: projects that actually have
+  // photography, with the ones you can still buy into shown first.
+  const statusRank = { 'available': 0, 'upcoming': 1, 'sold-out': 2 } as const;
+  const featuredProjects = [...projects]
+    .sort((a, b) => {
+      const photo = Number(!!getProjectThumbnail(b)) - Number(!!getProjectThumbnail(a));
+      return photo !== 0 ? photo : statusRank[a.status] - statusRank[b.status];
+    })
+    .slice(0, 3);
 
   return (
     <div className="home" id="home-page">
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="hero" id="hero-section">
         <div className="hero__media">
-          <img src={heroImg} alt="A Sri Gowralaya residence" className="hero__img" />
+          {/* Above the fold — load eagerly at high priority, never lazily */}
+          <img
+            src={heroImg}
+            alt="A Sri Gowralaya residence"
+            className="hero__img"
+            fetchPriority="high"
+            decoding="async"
+          />
           <div className="hero__scrim" />
         </div>
         <div className="hero__content container">

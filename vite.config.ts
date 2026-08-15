@@ -36,9 +36,36 @@ function isThumbnail(filename: string): boolean {
   return path.basename(filename, path.extname(filename)).toLowerCase() === 'thumbnail'
 }
 
-type ProjectImageMap = Record<string, { thumbnail: string | null; gallery: string[] }>
+type ProjectImageMap = Record<
+  string,
+  {
+    thumbnail: string | null
+    gallery: string[]
+    /** Named sub-folder sets, e.g. { construction: [...], renders: [...], plans: [...] } */
+    sets: Record<string, string[]>
+    /** Site videos from public/videos/projects/<id>/ */
+    videos: string[]
+  }
+>
 
-function buildImageMap(projectsDir: string): ProjectImageMap {
+/** Natural sort so progress-2 comes before progress-10. */
+function naturalSort(a: string, b: string): number {
+  return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+}
+
+function readImages(dir: string): string[] {
+  return fs.readdirSync(dir).filter(isImage).sort(naturalSort)
+}
+
+function readVideos(dir: string): string[] {
+  if (!fs.existsSync(dir)) return []
+  return fs
+    .readdirSync(dir)
+    .filter((f) => path.extname(f).toLowerCase() === '.mp4')
+    .sort(naturalSort)
+}
+
+function buildImageMap(projectsDir: string, videosDir: string): ProjectImageMap {
   const map: ProjectImageMap = {}
 
   if (!fs.existsSync(projectsDir)) return map
@@ -49,17 +76,26 @@ function buildImageMap(projectsDir: string): ProjectImageMap {
     const id = entry.name
     const folderPath = path.join(projectsDir, id)
 
-    const files = fs
-      .readdirSync(folderPath)
-      .filter(isImage)
-      .sort()                    // deterministic ordering
+    const files = readImages(folderPath)
 
     const thumbnailFile = files.find(isThumbnail) ?? null
     const galleryFiles  = files.filter((f) => !isThumbnail(f))
 
+    // Any sub-folder becomes a named media set (construction / renders / plans …)
+    const sets: Record<string, string[]> = {}
+    for (const sub of fs.readdirSync(folderPath, { withFileTypes: true })) {
+      if (!sub.isDirectory()) continue
+      const setFiles = readImages(path.join(folderPath, sub.name))
+      if (setFiles.length > 0) {
+        sets[sub.name] = setFiles.map((f) => `/images/projects/${id}/${sub.name}/${f}`)
+      }
+    }
+
     map[id] = {
       thumbnail: thumbnailFile ? `/images/projects/${id}/${thumbnailFile}` : null,
       gallery:   galleryFiles.map((f) => `/images/projects/${id}/${f}`),
+      sets,
+      videos:    readVideos(path.join(videosDir, id)).map((f) => `/videos/projects/${id}/${f}`),
     }
   }
 
@@ -68,12 +104,14 @@ function buildImageMap(projectsDir: string): ProjectImageMap {
 
 function projectImagesPlugin() {
   let projectsDir: string
+  let videosDir: string
 
   return {
     name: 'project-images',
 
     configResolved(config: { root: string }) {
       projectsDir = path.resolve(config.root, 'public/images/projects')
+      videosDir   = path.resolve(config.root, 'public/videos/projects')
     },
 
     resolveId(id: string) {
@@ -82,7 +120,7 @@ function projectImagesPlugin() {
 
     load(id: string) {
       if (id !== RESOLVED_VIRTUAL_ID) return
-      const map = buildImageMap(projectsDir)
+      const map = buildImageMap(projectsDir, videosDir)
       return `export default ${JSON.stringify(map, null, 2)}`
     },
 
@@ -92,20 +130,33 @@ function projectImagesPlugin() {
         add: (p: string) => void;
         on: (event: string, cb: (event: string, filePath: string) => void) => void;
       };
-      moduleGraph: { getModuleById: (id: string) => unknown };
+      moduleGraph: {
+        getModuleById: (id: string) => unknown;
+        invalidateModule: (mod: unknown) => void;
+      };
       ws: { send: (msg: object) => void };
     }) {
       if (fs.existsSync(projectsDir)) {
         server.watcher.add(projectsDir)
       }
+      if (fs.existsSync(videosDir)) {
+        server.watcher.add(videosDir)
+      }
+
+      const watched = [
+        path.join('public', 'images', 'projects'),
+        path.join('public', 'videos', 'projects'),
+      ]
 
       server.watcher.on('all', (event: string, changedPath: string) => {
-        if (!changedPath.includes(path.join('public', 'images', 'projects'))) return
+        if (!watched.some((w) => changedPath.includes(w))) return
 
-        // Invalidate the virtual module so it re-runs `load()`
+        // Actually invalidate the virtual module so `load()` re-scans the folders.
+        // Without this the dev server keeps serving the image map it built at
+        // startup, and newly added/renamed photos never show up.
         const mod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_ID)
         if (mod) {
-          server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_ID)
+          server.moduleGraph.invalidateModule(mod)
         }
 
         // Trigger a full page reload (sufficient for this use-case)

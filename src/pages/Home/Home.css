@@ -200,11 +200,12 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
   margin-bottom: 44px;
-  align-items: start;
 }
 
-/* Staggered, editorial offset — breaks the rigid symmetrical grid */
-.home-projects__cell--1 { transform: translateY(36px); }
+/* Cards stretch to equal height so titles and footers line up across the row */
+.home-projects__grid > * {
+  height: 100%;
+}
 
 .home-projects__more {
   text-align: center;
@@ -275,8 +276,6 @@
   .home-projects__grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .home-projects__cell--1 { transform: none; }
 }
 
 @media (max-width: 768px) {

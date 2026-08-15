@@ -6,10 +6,13 @@
 
 .testimonials__card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
-  padding: 34px 28px 28px;
+  padding: 28px;
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
@@ -19,48 +22,149 @@
   box-shadow: var(--shadow-md);
 }
 
-.testimonials__mark {
-  color: var(--gold);
-  opacity: 0.4;
-  margin-bottom: 8px;
-}
-
-.testimonials__stars {
+/* ── Person row ── */
+.testimonials__person {
   display: flex;
-  gap: 3px;
-  color: var(--gold);
-  margin-bottom: 12px;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-light);
 }
 
-.testimonials__card blockquote {
-  font-family: var(--font-accent);
-  font-size: 1.15rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  margin-bottom: 20px;
+.testimonials__avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.testimonials__avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold-light);
+}
+
+/* Play badge marks the richest proof without shrinking the other cards */
+.testimonials__play {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  border: 2px solid var(--bg-card);
+  box-shadow: var(--shadow-gold);
+  transition: transform var(--transition-base), background var(--transition-base);
+}
+
+.testimonials__play:hover {
+  background: var(--gold-hover);
+  transform: scale(1.12);
 }
 
 .testimonials__card figcaption {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border-light);
-  padding-top: 16px;
+  gap: 2px;
+  min-width: 0;
 }
 
 .testimonials__name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .testimonials__loc {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
-@media (max-width: 900px) {
+.testimonials__verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--gold-hover);
+}
+
+/* ── Body ── */
+.testimonials__stars {
+  display: flex;
+  gap: 3px;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.testimonials__mark {
+  color: var(--gold);
+  opacity: 0.35;
+  margin-bottom: 6px;
+}
+
+.testimonials__card blockquote {
+  font-family: var(--font-accent);
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.testimonials__watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 20px;
+  padding: 9px 18px;
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-full);
+  color: var(--gold-hover);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all var(--transition-base);
+}
+
+.testimonials__watch:hover {
+  background: var(--gold);
+  color: #fff;
+}
+
+/* Shown instead of a quote when the video itself is the testimonial */
+.testimonials__video-note {
+  font-family: var(--font-accent);
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .testimonials__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
   .testimonials__grid {
     grid-template-columns: 1fr;
     max-width: 520px;
     margin: 0 auto;
+  }
+
+  .testimonials__card {
+    padding: 24px 22px;
   }
 }

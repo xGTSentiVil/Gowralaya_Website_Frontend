@@ -1,5 +1,5 @@
-import type { LucideIcon } from 'lucide-react';
-import * as Icons from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
+import { getIcon } from '../icons/registry';
 import type { TrustHighlight } from '../../data/company';
 import './TrustStrip.css';
 
@@ -20,8 +20,7 @@ export default function TrustStrip({ items, onDark = false, className = '' }: Tr
   return (
     <div className={`trust-strip ${onDark ? 'trust-strip--dark' : ''} ${className}`}>
       {items.map((item) => {
-        const Icon: LucideIcon =
-          (Icons as unknown as Record<string, LucideIcon>)[item.icon] || Icons.BadgeCheck;
+        const Icon = getIcon(item.icon, BadgeCheck);
         return (
           <div className="trust-badge" key={item.label}>
             <Icon size={20} />

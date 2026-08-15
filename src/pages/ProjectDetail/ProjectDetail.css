@@ -36,9 +36,10 @@
 
 .project-detail__hero-badges {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  align-items: center;
+  margin-bottom: 16px;
 }
 
 .project-detail__hero-icon {
@@ -72,38 +73,22 @@
   color: white;
 }
 
+/* Neutral glass type badge — the gold status tag stays the loudest element */
 .project-detail__type {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 16px;
+  padding: 8px 18px;
   border-radius: var(--radius-full);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-}
-
-.project-detail__type--residential {
-  background: rgba(201, 168, 76, 0.9);
-  color: white;
-}
-
-.project-detail__type--commercial {
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--gold-light);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.project-detail__type--completed {
-  background: rgba(34, 139, 34, 0.8);
-  color: white;
-}
-
-.project-detail__type--ongoing {
-  background: rgba(220, 120, 20, 0.88);
-  color: white;
+  letter-spacing: 0.6px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
 }
 
 .project-detail__hero-text h1 {

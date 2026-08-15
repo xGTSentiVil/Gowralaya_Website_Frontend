@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ImageOff } from 'lucide-react';
 import './ImageGallery.css';
 
 interface ImageGalleryProps {
@@ -36,11 +36,13 @@ function GalleryItem({ src, index, projectName, onClick }: GalleryItemProps) {
           src={src}
           alt={`${projectName} – image ${index + 1}`}
           className="image-gallery__img"
+          loading="lazy"
+          decoding="async"
           onError={() => setFailed(true)}
         />
       ) : (
         <div className="image-gallery__placeholder">
-          <span>🏗️</span>
+          <ImageOff size={28} />
           <span>{projectName} — Image {index + 1}</span>
         </div>
       )}
@@ -59,7 +61,7 @@ function LightboxImage({ src, index, projectName }: { src: string; index: number
       style={{ background: FALLBACK_GRADIENTS[index % FALLBACK_GRADIENTS.length] }}
     >
       <div className="lightbox__placeholder">
-        <span style={{ fontSize: '4rem' }}>🏗️</span>
+        <ImageOff size={56} />
         <span>{projectName} — Image {index + 1}</span>
       </div>
     </div>

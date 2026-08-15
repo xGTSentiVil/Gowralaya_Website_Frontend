@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { LucideIcon } from 'lucide-react';
-import * as Icons from 'lucide-react';
+import { Award } from 'lucide-react';
+import { getIcon } from '../icons/registry';
 import './StatCard.css';
 
 interface StatCardProps {
@@ -16,7 +16,7 @@ export default function StatCard({ value, label, icon, delay = 0 }: StatCardProp
   const ref = useRef<HTMLDivElement>(null);
 
   // Get icon component dynamically
-  const IconComponent: LucideIcon = (Icons as unknown as Record<string, LucideIcon>)[icon] || Icons.Award;
+  const IconComponent = getIcon(icon, Award);
 
   useEffect(() => {
     const el = ref.current;
