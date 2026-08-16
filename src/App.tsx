@@ -3,6 +3,7 @@ import { useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import StickyCallBar from './components/StickyCallBar/StickyCallBar';
+import LeadPopup from './components/LeadPopup/LeadPopup';
 import Home from './pages/Home/Home';
 import './styles/index.css';
 
@@ -47,6 +48,7 @@ function AppContent() {
       </main>
       <Footer />
       <StickyCallBar />
+      <LeadPopup />
     </>
   );
 }

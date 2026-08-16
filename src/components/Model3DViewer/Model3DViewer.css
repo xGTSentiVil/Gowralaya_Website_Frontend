@@ -1,0 +1,259 @@
+.model3d {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-dark);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Poster / launch state ── */
+.model3d--poster {
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+}
+
+.model3d__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(42, 26, 14, 0.55) 0%, rgba(42, 26, 14, 0.82) 100%);
+}
+
+.model3d__cta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--text-on-dark);
+}
+
+.model3d__cta svg { color: var(--gold-light); }
+
+.model3d__cta h3 {
+  color: #fff;
+  margin: 14px 0 6px;
+  font-size: 1.5rem;
+}
+
+.model3d__cta p {
+  color: var(--text-on-dark-muted);
+  max-width: 380px;
+  margin-bottom: 22px;
+}
+
+.model3d__launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  background: var(--gold);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-gold);
+  transition: all var(--transition-base);
+}
+
+.model3d__launch:hover:not(:disabled) {
+  background: var(--gold-hover);
+  transform: translateY(-2px);
+}
+
+.model3d__launch:disabled { opacity: 0.8; cursor: wait; }
+
+.model3d__spin { animation: spin 1s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.model3d__hint {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--text-on-dark-muted);
+}
+
+.model3d--error {
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.model3d--error p { color: var(--text-on-dark-muted); }
+
+/* ── Viewer ── */
+.model3d__stage {
+  position: relative;
+  width: 100%;
+  height: min(70vh, 620px);
+  background: linear-gradient(180deg, #F0E6D3 0%, #E8DFD0 100%);
+  overflow: hidden;
+}
+
+.model3d__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.model3d__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.model3d__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  background: linear-gradient(180deg, #F0E6D3 0%, #E8DFD0 100%);
+}
+
+.model3d__loading svg { color: var(--gold-hover); }
+
+/* Fullscreen: let the stage fill the screen */
+.model3d:fullscreen { background: var(--bg-dark); }
+.model3d:fullscreen .model3d__stage { height: calc(100vh - 84px); }
+
+/* ── Hotspots pinned in the scene ── */
+.model3d__hotspot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  background: rgba(253, 248, 240, 0.95);
+  backdrop-filter: blur(4px);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(42, 26, 14, 0.3);
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.model3d__hotspot:hover,
+.model3d__hotspot--active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.model3d__hotspot-n {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.model3d__hotspot--active .model3d__hotspot-n,
+.model3d__hotspot:hover .model3d__hotspot-n {
+  background: #fff;
+  color: var(--gold-hover);
+}
+
+/* ── Room switcher below the canvas ── */
+.model3d__rooms {
+  padding: 16px 20px 18px;
+  background: var(--bg-dark);
+  border-top: 1px solid rgba(253, 248, 240, 0.1);
+}
+
+.model3d__rooms-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-on-dark-muted);
+  margin-bottom: 10px;
+}
+
+.model3d__rooms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.model3d__room {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 8px;
+  background: rgba(253, 248, 240, 0.08);
+  border: 1.5px solid rgba(253, 248, 240, 0.16);
+  border-radius: var(--radius-full);
+  color: var(--text-on-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all var(--transition-base);
+}
+
+.model3d__room:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.model3d__room--active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.model3d__room-n {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.85);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.model3d__room--active .model3d__room-n {
+  background: #fff;
+  color: var(--gold-hover);
+}
+
+.model3d__room--reset {
+  padding: 8px 16px;
+  color: var(--text-on-dark-muted);
+}
+
+@media (max-width: 768px) {
+  .model3d--poster { min-height: 340px; }
+  .model3d__viewer { height: 58vh; }
+
+  /* Labels would crowd a small canvas — numbers only */
+  .model3d__hotspot-label { display: none; }
+  .model3d__hotspot { padding: 4px; }
+}

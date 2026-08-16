@@ -1,9 +1,18 @@
-import { useState } from 'react';
-import { X, ChevronLeft, ChevronRight, ImageOff } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { X, ChevronLeft, ChevronRight, ImageOff, Play } from 'lucide-react';
 import './ImageGallery.css';
 
+export interface MediaItem {
+  type: 'image' | 'video';
+  src: string;
+}
+
 interface ImageGalleryProps {
+  /** Photos. */
   images: string[];
+  /** Videos, shown as tiles with a play badge alongside the photos. */
+  videos?: string[];
   projectName: string;
 }
 
@@ -16,58 +25,85 @@ const FALLBACK_GRADIENTS = [
   'linear-gradient(135deg, #7A6245 0%, #5A4225 100%)',
 ];
 
-interface GalleryItemProps {
-  src: string;
-  index: number;
-  projectName: string;
-  onClick: () => void;
-}
+/* ── Grid tiles ──────────────────────────────────────────────────────────── */
 
-function GalleryItem({ src, index, projectName, onClick }: GalleryItemProps) {
+function ImageTile({ src, index, projectName }: { src: string; index: number; projectName: string }) {
   const [failed, setFailed] = useState(false);
-  return (
-    <div
-      className="image-gallery__item"
-      onClick={onClick}
-      style={failed ? { background: FALLBACK_GRADIENTS[index % FALLBACK_GRADIENTS.length] } : undefined}
-    >
-      {!failed ? (
-        <img
-          src={src}
-          alt={`${projectName} – image ${index + 1}`}
-          className="image-gallery__img"
-          loading="lazy"
-          decoding="async"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <div className="image-gallery__placeholder">
-          <ImageOff size={28} />
-          <span>{projectName} — Image {index + 1}</span>
-        </div>
-      )}
-      <div className="image-gallery__overlay">
-        <span>View</span>
+  if (failed) {
+    return (
+      <div
+        className="image-gallery__placeholder"
+        style={{ background: FALLBACK_GRADIENTS[index % FALLBACK_GRADIENTS.length] }}
+      >
+        <ImageOff size={28} />
+        <span>{projectName} — Image {index + 1}</span>
       </div>
-    </div>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt={`${projectName} – image ${index + 1}`}
+      className="image-gallery__img"
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
   );
 }
 
-function LightboxImage({ src, index, projectName }: { src: string; index: number; projectName: string }) {
+/**
+ * Video tile. `preload="metadata"` pulls just enough to paint the first frame
+ * as the thumbnail — the clip itself only downloads when it's opened.
+ */
+function VideoTile({ src }: { src: string }) {
+  return (
+    <>
+      <video
+        src={src}
+        className="image-gallery__img image-gallery__video"
+        preload="metadata"
+        muted
+        playsInline
+        tabIndex={-1}
+      />
+      <span className="image-gallery__play" aria-hidden="true">
+        <Play size={22} fill="currentColor" />
+      </span>
+    </>
+  );
+}
+
+/* ── Lightbox ────────────────────────────────────────────────────────────── */
+
+function LightboxMedia({ item, index, projectName }: { item: MediaItem; index: number; projectName: string }) {
   const [failed, setFailed] = useState(false);
+
+  if (item.type === 'video') {
+    return (
+      <video
+        key={item.src}
+        src={item.src}
+        className="lightbox__video"
+        controls
+        autoPlay
+        playsInline
+        preload="auto"
+      />
+    );
+  }
+
   return failed ? (
     <div
-      className="lightbox__image"
+      className="lightbox__fallback"
       style={{ background: FALLBACK_GRADIENTS[index % FALLBACK_GRADIENTS.length] }}
     >
-      <div className="lightbox__placeholder">
-        <ImageOff size={56} />
-        <span>{projectName} — Image {index + 1}</span>
-      </div>
+      <ImageOff size={56} />
+      <span>{projectName} — Image {index + 1}</span>
     </div>
   ) : (
     <img
-      src={src}
+      src={item.src}
       alt={`${projectName} – image ${index + 1}`}
       className="lightbox__img"
       onError={() => setFailed(true)}
@@ -75,74 +111,104 @@ function LightboxImage({ src, index, projectName }: { src: string; index: number
   );
 }
 
-export default function ImageGallery({ images, projectName }: ImageGalleryProps) {
+export default function ImageGallery({ images, videos = [], projectName }: ImageGalleryProps) {
+  // Photos first: the opening tile is styled as a large hero cell, so it should
+  // be a photograph rather than a video still.
+  const items: MediaItem[] = [
+    ...images.map((src) => ({ type: 'image' as const, src })),
+    ...videos.map((src) => ({ type: 'video' as const, src })),
+  ];
+
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const open = lightboxIndex !== null;
 
-  // If no images provided, show a single placeholder slot
-  const displayImages = images.length > 0 ? images : [''];
+  const close = () => setLightboxIndex(null);
+  const goNext = () => setLightboxIndex((i) => (i === null ? i : (i + 1) % items.length));
+  const goPrev = () => setLightboxIndex((i) => (i === null ? i : (i - 1 + items.length) % items.length));
 
-  const openLightbox = (index: number) => setLightboxIndex(index);
-  const closeLightbox = () => setLightboxIndex(null);
+  // Keyboard: Esc closes, arrows step through — same as the photo experience.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') goNext();
+      else if (e.key === 'ArrowLeft') goPrev();
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [open, items.length]);
 
-  const goNext = () => {
-    if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex + 1) % displayImages.length);
-    }
-  };
-
-  const goPrev = () => {
-    if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex - 1 + displayImages.length) % displayImages.length);
-    }
-  };
+  if (items.length === 0) return null;
 
   return (
     <>
       <div className="image-gallery" id="project-gallery">
-        {displayImages.map((src, i) => (
-          <GalleryItem
-            key={i}
-            src={src}
-            index={i}
-            projectName={projectName}
-            onClick={() => openLightbox(i)}
-          />
+        {items.map((item, i) => (
+          <button
+            key={item.src}
+            type="button"
+            className={`image-gallery__item ${item.type === 'video' ? 'image-gallery__item--video' : ''}`}
+            onClick={() => setLightboxIndex(i)}
+            aria-label={item.type === 'video' ? `Play video ${i + 1}` : `View image ${i + 1}`}
+          >
+            {item.type === 'video' ? (
+              <VideoTile src={item.src} />
+            ) : (
+              <ImageTile src={item.src} index={i} projectName={projectName} />
+            )}
+            <span className="image-gallery__overlay">
+              <span>{item.type === 'video' ? 'Play' : 'View'}</span>
+            </span>
+          </button>
         ))}
       </div>
 
-      {lightboxIndex !== null && (
-        <div className="lightbox" onClick={closeLightbox}>
-          <button className="lightbox__close" onClick={closeLightbox} aria-label="Close">
+      {/* Rendered into <body>: ScrollReveal's `transform` on an ancestor would
+          otherwise become the containing block for this fixed overlay, throwing
+          the media off-centre and pushing the close button off-screen. */}
+      {open && createPortal(
+        <div className="lightbox" onClick={close} role="dialog" aria-modal="true">
+          <button className="lightbox__close" onClick={close} aria-label="Close">
             <X size={24} />
           </button>
 
-          <button
-            className="lightbox__nav lightbox__nav--prev"
-            onClick={(e) => { e.stopPropagation(); goPrev(); }}
-            aria-label="Previous"
-          >
-            <ChevronLeft size={32} />
-          </button>
+          {items.length > 1 && (
+            <button
+              className="lightbox__nav lightbox__nav--prev"
+              onClick={(e) => { e.stopPropagation(); goPrev(); }}
+              aria-label="Previous"
+            >
+              <ChevronLeft size={32} />
+            </button>
+          )}
 
           <div className="lightbox__content" onClick={(e) => e.stopPropagation()}>
-            <LightboxImage
-              src={displayImages[lightboxIndex]}
-              index={lightboxIndex}
+            <LightboxMedia
+              item={items[lightboxIndex!]}
+              index={lightboxIndex!}
               projectName={projectName}
             />
-            <div className="lightbox__counter">
-              {lightboxIndex + 1} / {displayImages.length}
-            </div>
           </div>
 
-          <button
-            className="lightbox__nav lightbox__nav--next"
-            onClick={(e) => { e.stopPropagation(); goNext(); }}
-            aria-label="Next"
-          >
-            <ChevronRight size={32} />
-          </button>
-        </div>
+          {items.length > 1 && (
+            <button
+              className="lightbox__nav lightbox__nav--next"
+              onClick={(e) => { e.stopPropagation(); goNext(); }}
+              aria-label="Next"
+            >
+              <ChevronRight size={32} />
+            </button>
+          )}
+
+          <div className="lightbox__counter">
+            {lightboxIndex! + 1} / {items.length}
+          </div>
+        </div>,
+        document.body
       )}
     </>
   );

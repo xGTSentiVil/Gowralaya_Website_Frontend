@@ -16,6 +16,7 @@ import Testimonials from '../../components/Testimonials/Testimonials';
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal';
 import CtaCall from '../../components/CtaCall/CtaCall';
 import LeadForm from '../../components/LeadForm/LeadForm';
+import { notifyBrochureDownloaded } from '../../components/LeadPopup/LeadPopup';
 import './ProjectDetail.css';
 
 const FALLBACK_GRADIENTS: Record<string, string> = {
@@ -71,7 +72,7 @@ export default function ProjectDetail() {
 
   // Testimonials are shown on the project the reviewers actually bought in.
   const projectTestimonials = company.testimonials.filter(
-    (t) => t.projectId === project.id && t.name && t.quote
+    (t) => t.projectId === project.id && (t.quote?.trim() || t.videoUrl)
   );
 
   const leadCopy = isUpcoming
@@ -199,6 +200,9 @@ export default function ProjectDetail() {
                       rel="noopener noreferrer"
                       id="download-brochure"
                       download
+                      /* No preventDefault — the PDF downloads as normal; this
+                         only lets the popup offer a callback afterwards. */
+                      onClick={() => notifyBrochureDownloaded(project.name)}
                     >
                       <Download size={18} />
                       Download Brochure

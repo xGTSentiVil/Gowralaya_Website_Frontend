@@ -85,58 +85,18 @@
   margin-bottom: 22px;
 }
 
-/* ── Site video cards (construction tab) ── */
-.project-media__videos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.project-media__video {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 20px 12px 12px;
-  background: var(--bg-dark);
-  border: 1.5px solid var(--bg-dark);
-  border-radius: var(--radius-full);
-  color: var(--gold-light);
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: all var(--transition-base);
-}
-
-.project-media__video:hover {
-  background: var(--bg-dark-secondary);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.project-media__video-play {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: #fff;
-  flex-shrink: 0;
+.project-media__loading {
+  padding: 80px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
 }
 
 @media (max-width: 600px) {
   .project-media__tab {
     padding: 9px 14px;
     font-size: 0.82rem;
-  }
-
-  .project-media__videos {
-    flex-direction: column;
-  }
-
-  .project-media__video {
-    justify-content: flex-start;
-    width: 100%;
   }
 }

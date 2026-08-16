@@ -15,6 +15,9 @@
   justify-content: center;
   transition: all var(--transition-base);
   background: var(--bg-secondary);
+  padding: 0;
+  border: none;
+  width: 100%;
 }
 
 .image-gallery__item:first-child {
@@ -23,7 +26,7 @@
   height: 416px;
 }
 
-/* Real photo inside gallery */
+/* Photo / video frame inside a tile */
 .image-gallery__img {
   position: absolute;
   inset: 0;
@@ -38,19 +41,53 @@
   transform: scale(1.05);
 }
 
+/* Video tiles sit on a dark ground so letterboxing reads as intentional */
+.image-gallery__item--video {
+  background: var(--bg-dark);
+}
+
+.image-gallery__video {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Play badge on video tiles */
+.image-gallery__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.95);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(42, 26, 14, 0.45);
+  transition: transform var(--transition-base), background var(--transition-base);
+  z-index: 2;
+  padding-left: 3px; /* optically centre the triangle */
+}
+
+.image-gallery__item--video:hover .image-gallery__play {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--gold-hover);
+}
+
 .image-gallery__placeholder {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.75);
   font-size: 0.85rem;
   text-align: center;
   padding: 16px;
-}
-
-.image-gallery__placeholder span:first-child {
-  font-size: 2rem;
 }
 
 .image-gallery__overlay {
@@ -62,6 +99,7 @@
   justify-content: center;
   opacity: 0;
   transition: opacity var(--transition-base);
+  z-index: 1;
 }
 
 .image-gallery__overlay span {
@@ -73,6 +111,11 @@
   border-radius: var(--radius-full);
 }
 
+/* On video tiles the play badge already says it — don't cover it */
+.image-gallery__item--video .image-gallery__overlay span {
+  display: none;
+}
+
 .image-gallery__item:hover .image-gallery__overlay {
   opacity: 1;
 }
@@ -81,11 +124,11 @@
   transform: scale(1.02);
 }
 
-/* Lightbox */
+/* ── Lightbox ───────────────────────────────────────────────────────────── */
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(0, 0, 0, 0.92);
   z-index: 2000;
   display: flex;
   align-items: center;
@@ -97,27 +140,30 @@
   position: absolute;
   top: 20px;
   right: 20px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(4px);
   color: white;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all var(--transition-fast);
-  z-index: 10;
+  /* Above the media — a tall portrait video used to sit on top of it */
+  z-index: 20;
 }
 
 .lightbox__close:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.32);
 }
 
 .lightbox__nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(4px);
   color: white;
   width: 52px;
   height: 52px;
@@ -126,56 +172,61 @@
   align-items: center;
   justify-content: center;
   transition: all var(--transition-fast);
-  z-index: 10;
+  z-index: 20;
 }
 
 .lightbox__nav:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.32);
 }
 
 .lightbox__nav--prev { left: 20px; }
 .lightbox__nav--next { right: 20px; }
 
+/* Centres both landscape photos and portrait videos */
 .lightbox__content {
-  max-width: 80vw;
-  max-height: 80vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.lightbox__image {
-  width: 70vw;
-  height: 60vh;
-  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  width: min(88vw, 1200px);
+  height: 86vh;
 }
 
-/* Real photo in lightbox */
-.lightbox__img {
-  max-width: 80vw;
-  max-height: 80vh;
+.lightbox__img,
+.lightbox__video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
   border-radius: var(--radius-md);
   display: block;
 }
 
-.lightbox__placeholder {
+.lightbox__video {
+  background: #000;
+}
+
+.lightbox__fallback {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 12px;
+  width: 70vw;
+  height: 60vh;
+  border-radius: var(--radius-md);
   color: rgba(255, 255, 255, 0.7);
   font-size: 1.1rem;
 }
 
 .lightbox__counter {
-  color: rgba(255, 255, 255, 0.6);
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.75);
   font-size: 0.9rem;
+  z-index: 20;
 }
 
 @media (max-width: 768px) {
@@ -187,13 +238,22 @@
     height: 250px;
   }
 
-  .lightbox__image {
-    width: 90vw;
-    height: 50vh;
+  .lightbox__content {
+    width: 94vw;
+    /* Leave room for the close button and counter */
+    height: 74vh;
   }
 
   .lightbox__nav {
     width: 40px;
     height: 40px;
+  }
+
+  .lightbox__nav--prev { left: 8px; }
+  .lightbox__nav--next { right: 8px; }
+
+  .image-gallery__play {
+    width: 46px;
+    height: 46px;
   }
 }

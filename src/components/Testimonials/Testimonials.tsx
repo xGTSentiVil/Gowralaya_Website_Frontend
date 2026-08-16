@@ -31,9 +31,9 @@ export default function Testimonials({
 }: TestimonialsProps) {
   const [playing, setPlaying] = useState<Testimonial | null>(null);
 
-  const ready = (items ?? []).filter(
-    (t) => (t.name?.trim() && t.quote?.trim()) || t.videoUrl
-  );
+  // Shown once there's something real to show — a quote or a video.
+  // The name is optional; without one the card reads "Home owner".
+  const ready = (items ?? []).filter((t) => t.quote?.trim() || t.videoUrl);
   if (ready.length === 0) return null;
 
   const videoCount = ready.filter((t) => t.videoUrl).length;

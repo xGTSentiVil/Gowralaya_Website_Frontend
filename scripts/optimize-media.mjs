@@ -23,6 +23,8 @@ const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 
 const MEDIA = 'D:/Gowralaya Housing';
+const MEDIA_3D =
+  'D:/xGT/Freelance/3D Modelling/Architecture/Gowralaya/Kamakotiagam - Velachery/3D modelling files/Web';
 const FORCE = process.argv.includes('--force');
 
 const MAX_EDGE = 1800;
@@ -113,6 +115,19 @@ const COVER_COPIES = [
     label: 'Thirumalai cover',
     from: 'images/projects/Thirumalai/construction/progress-13.webp',
     to: 'images/projects/Thirumalai/ThumbNail.webp',
+  },
+];
+
+/**
+ * 3D assets copied verbatim from outside the repo.
+ * The HDR must be the one the scene was lit with in Blender — swapping in a
+ * different environment double-lights the model and washes out the interiors.
+ */
+const MODEL_COPIES = [
+  {
+    label: 'Kamakotiagam environment HDR',
+    from: `${MEDIA_3D}/environment.hdr`,
+    to: 'models/environment.hdr',
   },
 ];
 
@@ -265,6 +280,18 @@ function copyCover({ label, from, to }) {
   console.log(`  ${label}: ${to}`);
 }
 
+/** Copy a file from outside the repo into public/, verbatim. */
+function copyExternal({ label, from, to }) {
+  if (!fs.existsSync(from)) {
+    console.warn(`  !! missing: ${from}`);
+    return;
+  }
+  const dest = path.join(PUBLIC, to);
+  ensureDir(path.dirname(dest));
+  fs.copyFileSync(from, dest);
+  console.log(`  ${label}: ${mb(fs.statSync(dest).size)} MB  (${to})`);
+}
+
 /** Shrink an image that already lives in the repo, overwriting it. */
 async function shrinkInPlace({ label, file, maxEdge }) {
   if (!fs.existsSync(file)) {
@@ -363,6 +390,9 @@ async function main() {
 
   console.log('\nCovers:');
   for (const c of COVER_COPIES) copyCover(c);
+
+  console.log('\n3D assets:');
+  for (const m of MODEL_COPIES) copyExternal(m);
 
   console.log('\nExisting public/ folders:');
   for (const rel of CONVERT_IN_PUBLIC) await convertFolderInPublic(rel);

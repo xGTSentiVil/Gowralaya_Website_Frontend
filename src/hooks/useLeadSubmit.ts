@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { company, API_BASE_URL } from '../data/company';
+import { markLeadSubmitted } from '../lib/leadCapture';
 
 export interface LeadData {
   name: string;
@@ -51,11 +52,16 @@ export function useLeadSubmit() {
       if (!res.ok) throw new Error(payload.error || 'Something went wrong');
 
       setStatus('success');
+      // This visitor has now enquired — suppresses the lead popup for good.
+      markLeadSubmitted();
       const url = payload.whatsappUrl || buildWhatsappUrl(data);
       setTimeout(() => window.open(url, '_blank'), 1500);
     } catch (err) {
       setStatus('error');
       setErrorMsg(err instanceof Error ? err.message : 'Failed to send message');
+      // They still filled the form and we still hand off to WhatsApp, so treat
+      // it as an enquiry — never re-prompt someone who has already reached out.
+      markLeadSubmitted();
       // Fallback: open WhatsApp directly so the lead still reaches the team.
       setTimeout(() => window.open(buildWhatsappUrl(data), '_blank'), 1800);
     }

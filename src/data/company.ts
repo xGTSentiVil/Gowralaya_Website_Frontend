@@ -93,61 +93,64 @@ export const company = {
   materials: [] as MaterialSpec[],
 
   // ───────────────────────────────────────────────────────────────────────────
-  // CLIENT TESTIMONIALS  ►► ACTION NEEDED: fill in `name` and `quote` below.
+  // CLIENT TESTIMONIALS
   //
-  // The photos and videos are already wired up and working. Each entry stays
-  // COMPLETELY HIDDEN until BOTH its `name` and `quote` are filled in, so the
-  // section shows nothing until you add the real words — nothing invented ships.
+  // Numbering matches the source photos (Client1–6). All six purchased at
+  // Lakshmi Nivas, Madambakkam. Clients 3, 4 and 6 also have a video.
   //
-  // Just type the client's name and what they said between the quote marks:
-  //     name:  'R. Kumar',
-  //     quote: 'They handed over on time and the finish quality was excellent.',
-  //
+  // `name` is intentionally left empty — the card then reads "Home owner".
+  // To attribute one, just fill it in:   name: 'Gopalan',
   // Optionally add  rating: 5  (1–5 stars) to any entry.
-  // All six purchased at Lakshmi Nivas, Madambakkam.
-  // Clients 3, 4 and 6 also have a video testimonial (already linked).
+  //
+  // An entry shows once it has a quote OR a video; empty entries stay hidden.
   // ───────────────────────────────────────────────────────────────────────────
   testimonials: [
     {
-      name: '',
-      quote: '',
+      name: 'Balaji',
+      quote:
+        'We are very happy with our decision to choose Gowralaya Builders for our home. From the quality of construction to their customer support, everything has been handled with great care and professionalism. We are truly satisfied with our home and would happily recommend them to others.',
       property: 'Lakshmi Nivas, Madambakkam',
       projectId: 'LakshmiNivas',
       photo: '/images/testimonials/Client1.webp',
     },
     {
-      name: '',
-      quote: '',
+      name: 'Nagarajan',
+      quote:
+        'Buying a home is a very important decision, and we are glad we chose Gowralaya Builders. The construction quality is excellent, and the team has been very supportive and responsive throughout the process. We are extremely happy with our home and the overall experience.',
       property: 'Lakshmi Nivas, Madambakkam',
       projectId: 'LakshmiNivas',
       photo: '/images/testimonials/Client2.webp',
     },
     {
-      name: '',
-      quote: '',
+      name: 'Vinoth Kumar',
+      quote:
+        'We looked at several properties before choosing Gowralaya Builders. What really stood out to us was their building quality, service, support, and maintenance. We were extremely impressed with the overall experience, and that’s what made us choose this home.',
       property: 'Lakshmi Nivas, Madambakkam',
       projectId: 'LakshmiNivas',
       photo: '/images/testimonials/Client3.webp',
       videoUrl: '/videos/testimonials/client3.mp4',
     },
     {
-      name: '',
-      quote: '',
+      name: 'Gopalan',
+      quote:
+        'We are extremely happy to have associated with Gowralaya Builders. We are truly delighted with the entire experience. Their support throughout the process has been excellent, and we would strongly recommend Gowralaya Builders to anyone looking for a quality home.',
       property: 'Lakshmi Nivas, Madambakkam',
       projectId: 'LakshmiNivas',
       photo: '/images/testimonials/Client4.webp',
       videoUrl: '/videos/testimonials/client4.mp4',
     },
     {
-      name: '',
-      quote: '',
+      name: 'Rajeshwari',
+      quote:
+        'Our experience with Gowralaya Builders has been wonderful from start to finish. We really appreciate the quality of construction, attention to detail, and the support provided by their team. We are very happy with our new home and would definitely recommend Gowralaya Builders to anyone looking for a reliable and trustworthy builder.',
       property: 'Lakshmi Nivas, Madambakkam',
       projectId: 'LakshmiNivas',
       photo: '/images/testimonials/Client5.webp',
     },
     {
-      name: '',
-      quote: '',
+      name: 'Ganesh Kumar',
+      quote:
+        'We feel truly blessed to have purchased this home. By God’s grace, everything has been completed beautifully and to our satisfaction. If you are considering buying a home from Gowralaya Builders, we would definitely encourage you to go ahead with confidence. You can trust them to deliver a quality home.',
       property: 'Lakshmi Nivas, Madambakkam',
       projectId: 'LakshmiNivas',
       photo: '/images/testimonials/Client6.webp',

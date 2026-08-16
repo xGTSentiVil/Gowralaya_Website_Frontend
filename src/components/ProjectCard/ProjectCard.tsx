@@ -9,6 +9,7 @@ import {
   getProjectKindLabel,
 } from '../../data/projects';
 import ProjectStatusTag from '../ProjectStatusTag/ProjectStatusTag';
+import { notifyBrochureDownloaded } from '../LeadPopup/LeadPopup';
 import './ProjectCard.css';
 
 interface ProjectCardProps {
@@ -76,7 +77,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Download Brochure"
-                onClick={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  notifyBrochureDownloaded(project.name);
+                }}
                 id={`brochure-${project.id}`}
               >
                 <Download size={14} />

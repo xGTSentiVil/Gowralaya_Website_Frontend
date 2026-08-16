@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import './VideoModal.css';
 
@@ -27,7 +28,9 @@ export default function VideoModal({ src, title, subtitle, poster, onClose }: Vi
     };
   }, [onClose]);
 
-  return (
+  // Portalled to <body> so an ancestor `transform` (e.g. ScrollReveal) can't
+  // become the containing block and knock this fixed overlay off-screen.
+  return createPortal(
     <div className="vmodal" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
       <button className="vmodal__close" onClick={onClose} aria-label="Close video">
         <X size={24} />
@@ -49,6 +52,7 @@ export default function VideoModal({ src, title, subtitle, poster, onClose }: Vi
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
