@@ -134,7 +134,7 @@ export const projects: Project[] = [
       { label: '2 BHK Walkthrough', url: 'https://www.youtube.com/watch?v=hMHTfNGn9a0' },
       { label: '3 BHK Walkthrough', url: 'https://www.youtube.com/watch?v=hZJOxi13CT8' },
     ],
-    brochureFile: 'SriGowralaya_Kamakotiagam_Velachery_Brochure.pdf',
+    brochureFile: 'SriGowralaya_Kamakotiagam_Velachery_BrochureV3.pdf',
     mapEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9554091420573!2d80.21089501112299!3d12.974703887288172!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d002a6726c%3A0x194395efad052a87!2sKamakotti%20Kudil!5e0!3m2!1sen!2sin!4v1786777329507!5m2!1sen!2sin',
     completedYear: 2026,
