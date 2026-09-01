@@ -301,3 +301,265 @@
     justify-content: center;
   }
 }
+
+/* ── Configurations + highlights (also the page's main crawlable copy) ── */
+.project-detail__configs {
+  margin-top: 18px;
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+}
+
+.project-detail__configs strong { color: var(--text-primary); }
+
+.project-detail__highlights {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.project-detail__highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.project-detail__highlights svg {
+  color: var(--gold-hover);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* ── FAQ ── */
+.project-detail__faq {
+  padding-top: 56px;
+}
+
+.project-detail__faq h2 { font-size: 1.6rem; }
+
+.project-detail__faq-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.project-detail__faq-item:first-of-type { border-top: 1px solid var(--border-light); }
+
+.project-detail__faq dt {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.project-detail__faq dd {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* ── Breadcrumbs (mirrors the BreadcrumbList schema) ── */
+.project-detail__crumbs {
+  margin-top: 100px;
+  margin-bottom: 10px;
+}
+
+.project-detail__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.project-detail__crumbs li + li::before {
+  content: '/';
+  margin-right: 8px;
+  opacity: 0.5;
+}
+
+.project-detail__crumbs a { color: rgba(255, 255, 255, 0.85); }
+.project-detail__crumbs a:hover { color: var(--gold-light); }
+.project-detail__crumbs [aria-current='page'] { color: var(--gold-light); font-weight: 600; }
+
+/* The back button follows the crumbs, so it no longer needs the top offset */
+.project-detail__crumbs + .project-detail__back { margin-top: 0; }
+
+/* ── H1 sub-headline — the plain-language description of what the project is ── */
+.project-detail__headline {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ── Configurations table ── */
+.project-detail__units {
+  margin-top: 28px;
+}
+
+.project-detail__units h3 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.project-detail__units table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.project-detail__units th,
+.project-detail__units td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.project-detail__units thead th {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-light);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.project-detail__units tbody th {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.project-detail__units tbody td {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ── Specifications & amenities ── */
+.project-detail__spec {
+  padding-top: 56px;
+}
+
+.project-detail__spec h2 { font-size: 1.6rem; }
+
+.project-detail__spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.project-detail__spec-col h3 {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.project-detail__spec-group {
+  margin-bottom: 22px;
+}
+
+.project-detail__spec-group h4 {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--gold-hover);
+  margin-bottom: 8px;
+}
+
+.project-detail__spec-group ul {
+  display: grid;
+  gap: 6px;
+}
+
+.project-detail__spec-group li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.project-detail__spec-group li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border-color);
+}
+
+.project-detail__amenities {
+  display: grid;
+  gap: 10px;
+}
+
+.project-detail__amenities li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.project-detail__amenities svg {
+  color: var(--gold-hover);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* ── Location & connectivity ── */
+.project-detail__nearby {
+  padding-top: 56px;
+}
+
+.project-detail__nearby h2 { font-size: 1.6rem; }
+
+.project-detail__nearby-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 32px;
+  margin: 0;
+}
+
+.project-detail__nearby-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.project-detail__nearby dt {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.project-detail__nearby dd {
+  margin: 0;
+  text-align: right;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 768px) {
+  .project-detail__spec-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .project-detail__nearby-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .project-detail__nearby dd { text-align: left; }
+}

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Images, Box, Ruler, HardHat, Rotate3d } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { Project } from '../../data/projects';
@@ -79,6 +79,14 @@ export default function ProjectMedia({ project }: { project: Project }) {
 
   const [active, setActive] = useState(0);
 
+  // The 3D viewer is browser-only: it needs WebGL, and prerendering its
+  // Suspense boundary would ship a server-rendered *fallback*, which React
+  // rejects on hydration with error #419 ("the server did not finish this
+  // Suspense boundary"). Mounting it after hydration keeps the static HTML and
+  // the first client render identical, and the chunk still loads on demand.
+  const [canRender3D, setCanRender3D] = useState(false);
+  useEffect(() => setCanRender3D(true), []);
+
   if (tabs.length === 0) return null;
 
   const current = tabs[Math.min(active, tabs.length - 1)];
@@ -119,6 +127,9 @@ export default function ProjectMedia({ project }: { project: Project }) {
       )}
 
       {current.is3d && model ? (
+        !canRender3D ? (
+          <div className="project-media__loading">Loading viewer…</div>
+        ) : (
         <Suspense fallback={<div className="project-media__loading">Loading viewer…</div>}>
           <Model3DViewer
             src={model.src}
@@ -133,12 +144,14 @@ export default function ProjectMedia({ project }: { project: Project }) {
             lightIntensity={model.lightIntensity}
           />
         </Suspense>
+        )
       ) : (
         <ImageGallery
           key={current.key}
           images={current.images}
           videos={current.videos}
           projectName={`${project.name} — ${current.label}`}
+          altPrefix={`${project.name}, ${project.location} — ${current.label}`}
         />
       )}
     </div>

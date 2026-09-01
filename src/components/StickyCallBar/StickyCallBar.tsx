@@ -1,5 +1,6 @@
 import { Phone, MessageCircle } from 'lucide-react';
 import { company } from '../../data/company';
+import { track } from '../../lib/analytics';
 import './StickyCallBar.css';
 
 /**
@@ -11,7 +12,7 @@ export default function StickyCallBar() {
 
   return (
     <div className="sticky-call-bar" id="sticky-call-bar" role="region" aria-label="Quick contact">
-      <a href={`tel:${company.phone}`} className="sticky-call-bar__btn sticky-call-bar__btn--call" id="sticky-call">
+      <a href={`tel:${company.phone}`} className="sticky-call-bar__btn sticky-call-bar__btn--call" id="sticky-call" onClick={() => track('call_click', { source: 'sticky_bar' })}>
         <Phone size={18} />
         Call Now
       </a>
@@ -21,6 +22,7 @@ export default function StickyCallBar() {
         rel="noopener noreferrer"
         className="sticky-call-bar__btn sticky-call-bar__btn--wa"
         id="sticky-whatsapp"
+        onClick={() => track('whatsapp_click', { source: 'sticky_bar' })}
       >
         <MessageCircle size={18} />
         WhatsApp

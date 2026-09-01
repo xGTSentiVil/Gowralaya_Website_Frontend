@@ -30,7 +30,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {!imgFailed ? (
             <img
               src={thumbnailSrc!}
-              alt={project.name}
+              alt={`${project.name} — ${getProjectKindLabel(project).toLowerCase()} project in ${project.location}`}
               className="project-card__img"
               loading="lazy"
               onError={() => setImgFailed(true)}

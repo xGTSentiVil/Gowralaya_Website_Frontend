@@ -11,6 +11,7 @@ import {
   MIN_DWELL_MS,
   SCROLL_TRIGGER_RATIO,
 } from '../../lib/leadCapture';
+import { track } from '../../lib/analytics';
 import './LeadPopup.css';
 
 type Reason = 'ambient' | 'brochure';
@@ -20,6 +21,7 @@ export const BROCHURE_EVENT = 'sg:brochure-downloaded';
 
 /** Call after a brochure download starts. Never blocks the download itself. */
 export function notifyBrochureDownloaded(projectName?: string): void {
+  track('brochure_download', { project: projectName });
   window.dispatchEvent(new CustomEvent(BROCHURE_EVENT, { detail: { projectName } }));
 }
 

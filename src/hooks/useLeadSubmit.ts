@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { company, API_BASE_URL } from '../data/company';
 import { markLeadSubmitted } from '../lib/leadCapture';
+import { track } from '../lib/analytics';
 
 export interface LeadData {
   name: string;
@@ -52,6 +53,7 @@ export function useLeadSubmit() {
       if (!res.ok) throw new Error(payload.error || 'Something went wrong');
 
       setStatus('success');
+      track('lead_submit', { source: 'form' });
       // This visitor has now enquired — suppresses the lead popup for good.
       markLeadSubmitted();
       const url = payload.whatsappUrl || buildWhatsappUrl(data);

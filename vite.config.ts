@@ -170,4 +170,10 @@ function projectImagesPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), projectImagesPlugin()],
+  build: {
+    // scripts/prerender.mjs reads this to work out which async CSS/JS chunks a
+    // route needs, and links them straight from the static HTML. Without it a
+    // prerendered page paints before its route stylesheet exists.
+    manifest: true,
+  },
 })

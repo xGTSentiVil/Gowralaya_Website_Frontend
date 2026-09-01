@@ -14,6 +14,12 @@ interface ImageGalleryProps {
   /** Videos, shown as tiles with a play badge alongside the photos. */
   videos?: string[];
   projectName: string;
+  /**
+   * Alt-text prefix. Defaults to `projectName`, but the caller can pass a
+   * fuller description (project + locality) so image search has real context
+   * without changing the visible hover caption.
+   */
+  altPrefix?: string;
 }
 
 const FALLBACK_GRADIENTS = [
@@ -27,7 +33,7 @@ const FALLBACK_GRADIENTS = [
 
 /* ── Grid tiles ──────────────────────────────────────────────────────────── */
 
-function ImageTile({ src, index, projectName }: { src: string; index: number; projectName: string }) {
+function ImageTile({ src, index, projectName, altPrefix }: { src: string; index: number; projectName: string; altPrefix?: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
@@ -43,7 +49,7 @@ function ImageTile({ src, index, projectName }: { src: string; index: number; pr
   return (
     <img
       src={src}
-      alt={`${projectName} – image ${index + 1}`}
+      alt={`${altPrefix ?? projectName} – image ${index + 1}`}
       className="image-gallery__img"
       loading="lazy"
       decoding="async"
@@ -76,7 +82,7 @@ function VideoTile({ src }: { src: string }) {
 
 /* ── Lightbox ────────────────────────────────────────────────────────────── */
 
-function LightboxMedia({ item, index, projectName }: { item: MediaItem; index: number; projectName: string }) {
+function LightboxMedia({ item, index, projectName, altPrefix }: { item: MediaItem; index: number; projectName: string; altPrefix?: string }) {
   const [failed, setFailed] = useState(false);
 
   if (item.type === 'video') {
@@ -104,14 +110,14 @@ function LightboxMedia({ item, index, projectName }: { item: MediaItem; index: n
   ) : (
     <img
       src={item.src}
-      alt={`${projectName} – image ${index + 1}`}
+      alt={`${altPrefix ?? projectName} – image ${index + 1}`}
       className="lightbox__img"
       onError={() => setFailed(true)}
     />
   );
 }
 
-export default function ImageGallery({ images, videos = [], projectName }: ImageGalleryProps) {
+export default function ImageGallery({ images, videos = [], projectName, altPrefix }: ImageGalleryProps) {
   // Photos first: the opening tile is styled as a large hero cell, so it should
   // be a photograph rather than a video still.
   const items: MediaItem[] = [
@@ -158,7 +164,7 @@ export default function ImageGallery({ images, videos = [], projectName }: Image
             {item.type === 'video' ? (
               <VideoTile src={item.src} />
             ) : (
-              <ImageTile src={item.src} index={i} projectName={projectName} />
+              <ImageTile src={item.src} index={i} projectName={projectName} altPrefix={altPrefix} />
             )}
             <span className="image-gallery__overlay">
               <span>{item.type === 'video' ? 'Play' : 'View'}</span>
@@ -191,6 +197,7 @@ export default function ImageGallery({ images, videos = [], projectName }: Image
               item={items[lightboxIndex!]}
               index={lightboxIndex!}
               projectName={projectName}
+              altPrefix={altPrefix}
             />
           </div>
 
