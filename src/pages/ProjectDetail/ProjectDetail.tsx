@@ -11,6 +11,7 @@ import {
   getProjectKindLabel,
 } from '../../data/projects';
 import ProjectMedia from '../../components/ProjectMedia/ProjectMedia';
+import ProjectUpdates from '../../components/ProjectUpdates/ProjectUpdates';
 import ProjectStatusTag from '../../components/ProjectStatusTag/ProjectStatusTag';
 import Testimonials from '../../components/Testimonials/Testimonials';
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal';
@@ -324,6 +325,9 @@ export default function ProjectDetail() {
           <ScrollReveal delay={100}>
             <ProjectMedia project={project} />
           </ScrollReveal>
+
+          {/* Posted from the site portal: the freshest proof the build is moving. */}
+          <ProjectUpdates projectId={project.id} projectName={project.name} />
 
           {/* Specifications & amenities — the brochure's contents, made crawlable */}
           {(project.specGroups?.length || project.amenities?.length) ? (

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- build-time SSR entry for scripts/prerender.mjs; never hot-reloaded */
 // Server entry, used only at build time by scripts/prerender.mjs.
 //
 // Renders each route to static HTML so crawlers and link-preview bots receive
@@ -25,20 +26,32 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
-import AppShell, { lazyRoutes } from './AppShell';
+import AppShell from './AppShell';
+import { lazyRoutes } from './routes';
+import { projects } from './data/projects';
 import { warmAll } from './lib/warmLazy';
+import UpdatesProvider from './lib/UpdatesProvider';
+import type { BakedUpdates } from './lib/updates';
 
-export async function render(url: string): Promise<string> {
+export async function render(url: string, baked: BakedUpdates | null = null): Promise<string> {
   // Nothing may suspend — see the note above.
   await warmAll(lazyRoutes);
 
   return renderToString(
     <StrictMode>
-      <StaticRouter location={url}>
-        <AppShell />
-      </StaticRouter>
+      <UpdatesProvider baked={baked}>
+        <StaticRouter location={url}>
+          <AppShell />
+        </StaticRouter>
+      </UpdatesProvider>
     </StrictMode>
   );
 }
 
-export { getRouteMeta, getAllRoutes } from './lib/seo';
+export { getRouteMeta, getAllRoutes, SITE_URL } from './lib/seo';
+export { ALL, GENERAL, UPDATES_SCRIPT_ID } from './lib/updates';
+
+/** Published as /data/projects.json for the updates portal's project picker. */
+export function projectsManifest() {
+  return projects.map(({ id, name, location, status }) => ({ id, name, location, status }));
+}

@@ -1,0 +1,152 @@
+.update-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.update-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+
+.update-card__date {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.update-card__project {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-hover);
+}
+
+.update-card__project svg {
+  flex-shrink: 0;
+}
+
+a.update-card__project:hover {
+  color: var(--text-primary);
+}
+
+.update-card__project--general {
+  color: var(--text-secondary);
+}
+
+.update-card__caption {
+  margin: 0 0 14px;
+  color: var(--text-primary);
+  line-height: 1.7;
+  /* Keep the line breaks typed in the portal. */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.update-card__caption:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Video tiles ─────────────────────────────────────────────────────────── */
+
+.update-videos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.update-videos--single {
+  grid-template-columns: 1fr;
+}
+
+.update-video {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-dark);
+  cursor: pointer;
+}
+
+/* Side by side, every tile shares one shape so the row stays even. */
+.update-videos:not(.update-videos--single) .update-video {
+  aspect-ratio: 4 / 3;
+}
+
+/* A lone portrait phone clip gets a tall tile, not a thin letterboxed strip. */
+.update-videos--single .update-video--portrait {
+  aspect-ratio: 3 / 4;
+  max-width: 360px;
+}
+
+.update-video__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.update-video:hover .update-video__poster {
+  transform: scale(1.04);
+}
+
+.update-video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding-left: 3px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.95);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(42, 26, 14, 0.45);
+  transition: transform var(--transition-base);
+}
+
+.update-video:hover .update-video__play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.update-video__badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(20, 12, 6, 0.75);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.update-card .image-gallery + .update-videos {
+  margin-top: 6px;
+}
+
+@media (max-width: 480px) {
+  .update-card {
+    padding: 16px;
+  }
+}

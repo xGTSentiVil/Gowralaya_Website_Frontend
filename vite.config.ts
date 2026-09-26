@@ -1,7 +1,8 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
+import { fileURLToPath } from 'url'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Virtual module: 'virtual:project-images'
@@ -167,13 +168,80 @@ function projectImagesPlugin() {
   }
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Google Ads tag
+//
+// When VITE_GOOGLE_ADS_ID is set (.env), puts Google's tag near the top of the
+// <head>. The prerenderer copies the head into every page, so each page ships
+// with it. Production builds only, so local development never reports visits
+// or conversions. The conversion events themselves fire from
+// src/lib/analytics.ts.
+//
+// A malformed ID or label fails the build: a typo would otherwise silently
+// report nothing, which only shows up days later as zero conversions.
+// ─────────────────────────────────────────────────────────────────────────────
+
+function googleAdsTagPlugin(env: Record<string, string>): Plugin {
+  const id = (env.VITE_GOOGLE_ADS_ID ?? '').trim()
+
+  return {
+    name: 'google-ads-tag',
+    apply: 'build',
+
+    configResolved() {
+      if (!id) return
+      if (!/^AW-\d{6,15}$/.test(id)) {
+        throw new Error(`VITE_GOOGLE_ADS_ID must look like AW-1234567890 (got "${id}").`)
+      }
+      for (const key of ['VITE_GOOGLE_ADS_WHATSAPP_LABEL', 'VITE_GOOGLE_ADS_CALL_LABEL', 'VITE_GOOGLE_ADS_FORM_LABEL']) {
+        const label = (env[key] ?? '').trim()
+        if (label && !/^[A-Za-z0-9_-]{4,64}$/.test(label)) {
+          throw new Error(`${key} should be the conversion label only, e.g. AbC-D_efG123 (got "${label}").`)
+        }
+      }
+    },
+
+    transformIndexHtml(html) {
+      if (!id) return html
+      const tag = [
+        `<!-- Google tag (gtag.js) for Google Ads: VITE_GOOGLE_ADS_ID -->`,
+        `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>`,
+        `<script>`,
+        `  window.dataLayer = window.dataLayer || [];`,
+        `  function gtag(){dataLayer.push(arguments);}`,
+        `  gtag('js', new Date());`,
+        `  gtag('config', '${id}');`,
+        `</script>`,
+      ].join('\n    ')
+      // Right after the charset/viewport metas: as high in the <head> as Google
+      // recommends, without pushing the charset declaration down.
+      const anchor = /<meta\s+name="viewport"[^>]*>/i
+      return anchor.test(html)
+        ? html.replace(anchor, (m) => `${m}\n    ${tag}`)
+        : html.replace('</head>', `    ${tag}\n  </head>`)
+    },
+  }
+}
+
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), projectImagesPlugin()],
-  build: {
-    // scripts/prerender.mjs reads this to work out which async CSS/JS chunks a
-    // route needs, and links them straight from the static HTML. Without it a
-    // prerendered page paints before its route stylesheet exists.
-    manifest: true,
-  },
+export default defineConfig(({ mode }) => {
+  // .env lives beside this file (fileURLToPath decodes the space in the folder name).
+  const env = loadEnv(mode, fileURLToPath(new URL('.', import.meta.url)), 'VITE_')
+
+  return {
+    plugins: [react(), projectImagesPlugin(), googleAdsTagPlugin({ ...env, ...pickViteEnv(process.env) })],
+    build: {
+      // scripts/prerender.mjs reads this to work out which async CSS/JS chunks a
+      // route needs, and links them straight from the static HTML. Without it a
+      // prerendered page paints before its route stylesheet exists.
+      manifest: true,
+    },
+  }
 })
+
+/** VITE_* values set in the shell or in Vercel's project settings override .env. */
+function pickViteEnv(source: NodeJS.ProcessEnv): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(source).filter((e): e is [string, string] => e[0].startsWith('VITE_') && typeof e[1] === 'string')
+  )
+}

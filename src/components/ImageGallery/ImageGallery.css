@@ -257,3 +257,39 @@
     height: 46px;
   }
 }
+
+/* ── Compact variant (one site update: 1–4+ photos) ─────────────────────────
+   Tiles keep a fixed aspect ratio so the layout is reserved before images
+   load — no shift as the feed scrolls in. */
+.image-gallery--compact {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.image-gallery--compact .image-gallery__item,
+.image-gallery--compact .image-gallery__item:first-child {
+  grid-column: auto;
+  grid-row: auto;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+}
+
+.image-gallery--compact.image-gallery--count-1 {
+  grid-template-columns: 1fr;
+}
+
+.image-gallery--compact.image-gallery--count-1 .image-gallery__item {
+  aspect-ratio: 16 / 10;
+}
+
+.image-gallery--compact.image-gallery--count-3 .image-gallery__item:first-child {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 640px) {
+  .image-gallery--compact.image-gallery--count-5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -26,6 +26,7 @@ export default function Navbar() {
     { path: '/about', label: 'About' },
     { path: '/services', label: 'Services' },
     { path: '/projects', label: 'Projects' },
+    { path: '/updates', label: 'Updates' },
     { path: '/contact', label: 'Contact' },
   ];
 
@@ -45,7 +46,7 @@ export default function Navbar() {
             <Link
               key={link.path}
               to={link.path}
-              className={`navbar__link ${location.pathname === link.path ? 'navbar__link--active' : ''}`}
+              className={`navbar__link ${location.pathname === link.path || (link.path === '/updates' && location.pathname.startsWith('/updates/')) ? 'navbar__link--active' : ''}`}
               id={`nav-link-${link.label.toLowerCase()}`}
             >
               {link.label}

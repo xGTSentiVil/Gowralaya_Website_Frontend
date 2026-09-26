@@ -17,3 +17,19 @@ declare module 'virtual:project-images' {
   const projectImages: Record<string, ProjectImageEntry>;
   export default projectImages;
 }
+
+interface ImportMetaEnv {
+  readonly VITE_API_URL?: string;
+  /** Google Ads account tag, e.g. AW-1234567890. Empty = Google Ads tracking off. */
+  readonly VITE_GOOGLE_ADS_ID?: string;
+  /** Conversion label of the "WhatsApp click" action (the part after the slash). */
+  readonly VITE_GOOGLE_ADS_WHATSAPP_LABEL?: string;
+  /** Conversion label of the "Call click" action. */
+  readonly VITE_GOOGLE_ADS_CALL_LABEL?: string;
+  /** Optional: conversion label for enquiry-form submissions. */
+  readonly VITE_GOOGLE_ADS_FORM_LABEL?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}

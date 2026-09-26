@@ -53,7 +53,7 @@ export function useLeadSubmit() {
       if (!res.ok) throw new Error(payload.error || 'Something went wrong');
 
       setStatus('success');
-      track('lead_submit', { source: 'form' });
+      track('lead_submit', { source: 'form', delivered: true });
       // This visitor has now enquired — suppresses the lead popup for good.
       markLeadSubmitted();
       const url = payload.whatsappUrl || buildWhatsappUrl(data);
@@ -61,6 +61,9 @@ export function useLeadSubmit() {
     } catch (err) {
       setStatus('error');
       setErrorMsg(err instanceof Error ? err.message : 'Failed to send message');
+      // Still a lead: they filled the form and are handed to WhatsApp below. Counting
+      // only API successes would miss every enquiry made while the API is down.
+      track('lead_submit', { source: 'form', delivered: false });
       // They still filled the form and we still hand off to WhatsApp, so treat
       // it as an enquiry — never re-prompt someone who has already reached out.
       markLeadSubmitted();

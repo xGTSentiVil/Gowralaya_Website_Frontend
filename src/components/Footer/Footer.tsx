@@ -44,6 +44,7 @@ export default function Footer() {
           <Link to="/about">About Us</Link>
           <Link to="/services">Services</Link>
           <Link to="/projects">Projects</Link>
+          <Link to="/updates">Construction Updates</Link>
           <Link to="/contact">Contact Us</Link>
         </div>
 

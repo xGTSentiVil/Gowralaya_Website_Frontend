@@ -1,6 +1,6 @@
 import { Phone, MessageCircle } from 'lucide-react';
 import { company } from '../../data/company';
-import { track } from '../../lib/analytics';
+import { useWhatsappLink } from '../../hooks/useWhatsappLink';
 import './StickyCallBar.css';
 
 /**
@@ -8,11 +8,11 @@ import './StickyCallBar.css';
  * Primary = Call Now (tel:), secondary = WhatsApp — the frictionless contact layer.
  */
 export default function StickyCallBar() {
-  const whatsappUrl = `https://wa.me/${company.phoneRaw}?text=${encodeURIComponent(company.whatsappDefaultMsg)}`;
+  const whatsappUrl = useWhatsappLink();
 
   return (
     <div className="sticky-call-bar" id="sticky-call-bar" role="region" aria-label="Quick contact">
-      <a href={`tel:${company.phone}`} className="sticky-call-bar__btn sticky-call-bar__btn--call" id="sticky-call" onClick={() => track('call_click', { source: 'sticky_bar' })}>
+      <a href={`tel:${company.phone}`} className="sticky-call-bar__btn sticky-call-bar__btn--call" id="sticky-call">
         <Phone size={18} />
         Call Now
       </a>
@@ -22,7 +22,6 @@ export default function StickyCallBar() {
         rel="noopener noreferrer"
         className="sticky-call-bar__btn sticky-call-bar__btn--wa"
         id="sticky-whatsapp"
-        onClick={() => track('whatsapp_click', { source: 'sticky_bar' })}
       >
         <MessageCircle size={18} />
         WhatsApp

@@ -13,8 +13,13 @@ import { company } from '../data/company';
 import { projects, getProjectThumbnail } from '../data/projects';
 import type { Project } from '../data/projects';
 
-/** Canonical origin. Every canonical/og:url is absolute against this. */
-export const SITE_URL = 'https://srigowralayabuilders.in';
+/**
+ * Canonical origin. Every canonical, og:url and sitemap entry is absolute
+ * against this, so it must be the host that actually serves the pages: the
+ * apex domain 308-redirects to www, and a canonical pointing at a redirect is
+ * a conflicting signal to search engines.
+ */
+export const SITE_URL = 'https://www.srigowralayabuilders.in';
 
 export interface RouteMeta {
   path: string;
@@ -293,9 +298,59 @@ const STATIC_PAGES: Record<string, StaticPage> = {
   },
 };
 
+// ── Site updates (posted from the portal; see lib/updates.ts) ───────────────
+
+/** The feed key for company-wide posts, mirrored from lib/updates.ts. */
+const GENERAL_FEED = 'general';
+
+function updatesMeta(path: string, feed: string | null): RouteMeta | null {
+  const general = feed === GENERAL_FEED;
+  const project = feed && !general ? projects.find((p) => p.id === feed) : undefined;
+  if (feed && !general && !project) return null;
+
+  const locality = project?.location.split(',')[0].trim();
+  const title = project
+    ? project.name + ' Construction Updates, ' + locality + ' | Sri Gowralaya'
+    : general
+      ? 'Company Updates | Sri Gowralaya Builders'
+      : 'Construction Updates from Our Sites | Sri Gowralaya Builders';
+
+  const description = project
+    ? 'Photos and videos of construction progress at ' + project.name + ', ' + project.location +
+      ', posted from site by Sri Gowralaya Builders.'
+    : general
+      ? 'News and announcements from Sri Gowralaya Builders and Promoters, Chennai.'
+      : 'Photos and videos of construction progress across Sri Gowralaya Builders projects in Chennai, posted from site as the work happens.';
+
+  const image = project && getProjectThumbnail(project) ? ogImageFor(project.id) : DEFAULT_IMAGE;
+
+  const trail = [
+    { name: 'Home', path: '/' },
+    { name: 'Updates', path: '/updates' },
+  ];
+  if (feed) trail.push({ name: project ? project.name : 'Company', path });
+
+  return {
+    path,
+    title,
+    description,
+    canonical: abs(path),
+    image: abs(image),
+    imageAlt: project ? project.name + ' — construction updates' : company.name,
+    ogType: 'website',
+    schema: [organisationSchema(), breadcrumbSchema(trail)],
+  };
+}
+
 /** Metadata for a path. Unknown paths fall back to the home page's. */
 export function getRouteMeta(pathname: string): RouteMeta {
   const path = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
+
+  const updatesMatch = path.match(/^\/updates(?:\/([^/]+))?$/);
+  if (updatesMatch) {
+    const meta = updatesMeta(path, updatesMatch[1] ?? null);
+    if (meta) return meta;
+  }
 
   const projectMatch = path.match(/^\/projects\/(.+)$/);
   if (projectMatch) {
@@ -331,14 +386,26 @@ export function getRouteMeta(pathname: string): RouteMeta {
   };
 }
 
-/** Every route the site prerenders, in sitemap order. */
-export function getAllRoutes(): string[] {
+/**
+ * Every route the site prerenders, in sitemap order.
+ *
+ * `withPosts` lists the update feeds that have posts (project ids, and
+ * 'general'). Only those get their own /updates/<id> page, so there are never
+ * empty filtered pages for search engines to find.
+ */
+export function getAllRoutes(withPosts: string[] = []): string[] {
+  const feedRoutes = withPosts
+    .filter((key) => key === GENERAL_FEED || projects.some((p) => p.id === key))
+    .map((key) => '/updates/' + key);
+
   return [
     '/',
     '/about',
     '/services',
     '/projects',
+    '/updates',
     '/contact',
     ...projects.map((p) => '/projects/' + p.id),
+    ...feedRoutes,
   ];
 }

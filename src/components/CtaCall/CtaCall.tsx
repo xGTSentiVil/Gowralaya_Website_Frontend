@@ -1,6 +1,5 @@
 import { Phone } from 'lucide-react';
 import { company } from '../../data/company';
-import { track } from '../../lib/analytics';
 
 interface CtaCallProps {
   /** Show the small "Call Now" eyebrow above the number. */
@@ -21,7 +20,6 @@ export default function CtaCall({ withLabel = false, label, className = '', id }
       href={`tel:${company.phone}`}
       className={`cta-call ${className}`}
       id={id}
-      onClick={() => track('call_click', { source: id ?? 'cta' })}
     >
       <Phone size={18} />
       {withLabel ? (

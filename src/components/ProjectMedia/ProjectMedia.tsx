@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useState, useSyncExternalStore } from 'react';
 import { Images, Box, Ruler, HardHat, Rotate3d } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { Project } from '../../data/projects';
@@ -9,6 +9,8 @@ import './ProjectMedia.css';
 
 // Split out so the 3D viewer's code never lands in any page's main chunk.
 const Model3DViewer = lazy(() => import('../Model3DViewer/Model3DViewer'));
+
+const noSubscribe = () => () => {};
 
 interface MediaTab {
   key: string;
@@ -84,8 +86,9 @@ export default function ProjectMedia({ project }: { project: Project }) {
   // rejects on hydration with error #419 ("the server did not finish this
   // Suspense boundary"). Mounting it after hydration keeps the static HTML and
   // the first client render identical, and the chunk still loads on demand.
-  const [canRender3D, setCanRender3D] = useState(false);
-  useEffect(() => setCanRender3D(true), []);
+  // False while prerendering and hydrating (matching the static HTML), true
+  // straight after — without a set-state-in-effect round trip.
+  const canRender3D = useSyncExternalStore(noSubscribe, () => true, () => false);
 
   if (tabs.length === 0) return null;
 

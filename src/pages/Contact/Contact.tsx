@@ -3,10 +3,11 @@ import { company } from '../../data/company';
 import LeadForm from '../../components/LeadForm/LeadForm';
 import SocialIcons from '../../components/SocialIcons/SocialIcons';
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal';
+import { useWhatsappLink } from '../../hooks/useWhatsappLink';
 import './Contact.css';
 
 export default function Contact() {
-  const whatsappUrl = `https://wa.me/${company.phoneRaw}?text=${encodeURIComponent('Hello, I am interested in your construction services.')}`;
+  const whatsappUrl = useWhatsappLink('Hello, I am interested in your construction services.');
 
   return (
     <div className="contact-page" id="contact-page">

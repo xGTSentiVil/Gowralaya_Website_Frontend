@@ -20,6 +20,16 @@ interface ImageGalleryProps {
    * without changing the visible hover caption.
    */
   altPrefix?: string;
+  /**
+   * Smaller versions of `images`, same order. The grid shows these and the
+   * lightbox shows the full image, so a page of many posts stays light.
+   */
+  thumbnails?: string[];
+  /**
+   * 'gallery' (default): the project gallery, first tile a large hero cell.
+   * 'compact': a tight 1/2/3/4+ layout for small sets, such as one site update.
+   */
+  variant?: 'gallery' | 'compact';
 }
 
 const FALLBACK_GRADIENTS = [
@@ -34,6 +44,7 @@ const FALLBACK_GRADIENTS = [
 /* ── Grid tiles ──────────────────────────────────────────────────────────── */
 
 function ImageTile({ src, index, projectName, altPrefix }: { src: string; index: number; projectName: string; altPrefix?: string }) {
+  // `src` here is the thumbnail when one was provided.
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
@@ -117,7 +128,14 @@ function LightboxMedia({ item, index, projectName, altPrefix }: { item: MediaIte
   );
 }
 
-export default function ImageGallery({ images, videos = [], projectName, altPrefix }: ImageGalleryProps) {
+export default function ImageGallery({
+  images,
+  videos = [],
+  projectName,
+  altPrefix,
+  thumbnails,
+  variant = 'gallery',
+}: ImageGalleryProps) {
   // Photos first: the opening tile is styled as a large hero cell, so it should
   // be a photograph rather than a video still.
   const items: MediaItem[] = [
@@ -152,7 +170,15 @@ export default function ImageGallery({ images, videos = [], projectName, altPref
 
   return (
     <>
-      <div className="image-gallery" id="project-gallery">
+      <div
+        className={
+          variant === 'compact'
+            ? `image-gallery image-gallery--compact image-gallery--count-${Math.min(items.length, 5)}`
+            : 'image-gallery'
+        }
+        // A page of updates holds many galleries; only the project gallery is unique.
+        id={variant === 'gallery' ? 'project-gallery' : undefined}
+      >
         {items.map((item, i) => (
           <button
             key={item.src}
@@ -164,7 +190,12 @@ export default function ImageGallery({ images, videos = [], projectName, altPref
             {item.type === 'video' ? (
               <VideoTile src={item.src} />
             ) : (
-              <ImageTile src={item.src} index={i} projectName={projectName} altPrefix={altPrefix} />
+              <ImageTile
+                src={thumbnails?.[i] ?? item.src}
+                index={i}
+                projectName={projectName}
+                altPrefix={altPrefix}
+              />
             )}
             <span className="image-gallery__overlay">
               <span>{item.type === 'video' ? 'Play' : 'View'}</span>
