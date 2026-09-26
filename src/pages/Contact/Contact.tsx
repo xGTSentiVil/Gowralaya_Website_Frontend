@@ -48,6 +48,16 @@ export default function Contact() {
                     </div>
                   </a>
 
+                  <a href={`tel:${company.phoneSecondary}`} className="contact-info__card" id="contact-phone-alt">
+                    <div className="contact-info__card-icon">
+                      <Phone size={22} />
+                    </div>
+                    <div>
+                      <h4>Alternate Number</h4>
+                      <p>{company.phoneSecondary}</p>
+                    </div>
+                  </a>
+
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="contact-info__card contact-info__card--whatsapp" id="contact-whatsapp">
                     <div className="contact-info__card-icon contact-info__card-icon--whatsapp">
                       <MessageCircle size={22} />

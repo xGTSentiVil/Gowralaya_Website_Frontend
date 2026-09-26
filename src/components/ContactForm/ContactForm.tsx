@@ -43,7 +43,7 @@ export default function ContactForm() {
       const encodedMsg = encodeURIComponent(
         `Hello, I'm ${formData.name}.\n\nPhone: ${formData.phone}\n\nMessage: ${formData.message}`
       );
-      const whatsappUrl = `https://wa.me/${company.phoneRaw}?text=${encodedMsg}`;
+      const whatsappUrl = `https://wa.me/${company.whatsappNumber}?text=${encodedMsg}`;
       setTimeout(() => {
         window.open(whatsappUrl, '_blank');
       }, 2000);

@@ -563,3 +563,10 @@
 
   .project-detail__nearby dd { text-align: left; }
 }
+
+/* "View Brochure" is a button among links; match them. */
+button.project-detail__action {
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}

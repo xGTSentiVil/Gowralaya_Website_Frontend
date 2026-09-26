@@ -21,6 +21,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import projectImages from 'virtual:project-images';
+import brochurePages from 'virtual:brochure-pages';
 
 export type ProjectType   = 'residential' | 'commercial';
 
@@ -143,6 +144,21 @@ export function getProjectImageSet(project: Project, set: string): string[] {
 /** Site videos auto-discovered from public/videos/projects/<id>/. */
 export function getProjectVideos(project: Project): string[] {
   return projectImages[project.id]?.videos ?? [];
+}
+
+export interface BrochurePage {
+  src: string;
+  w: number;
+  h: number;
+}
+
+/**
+ * The brochure as page images, for the on-page viewer. Empty when the project
+ * has no brochure or its pages haven't been rendered (npm run brochure-pages),
+ * in which case the brochure is offered as a PDF only.
+ */
+export function getProjectBrochurePages(project: Project): BrochurePage[] {
+  return project.brochureFile ? (brochurePages[project.brochureFile] ?? []) : [];
 }
 
 /** Brochure PDF URL, or null when the project has no brochure. */

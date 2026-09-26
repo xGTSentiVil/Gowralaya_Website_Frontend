@@ -18,6 +18,13 @@ declare module 'virtual:project-images' {
   export default projectImages;
 }
 
+// Brochure page images for the on-page viewer (vite.config.ts → brochurePagesPlugin),
+// keyed by PDF file name. A brochure missing here opens as a plain PDF.
+declare module 'virtual:brochure-pages' {
+  const brochurePages: Record<string, { src: string; w: number; h: number }[]>;
+  export default brochurePages;
+}
+
 interface ImportMetaEnv {
   readonly VITE_API_URL?: string;
   /** Google Ads account tag, e.g. AW-1234567890. Empty = Google Ads tracking off. */

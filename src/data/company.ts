@@ -40,8 +40,12 @@ export const company = {
   shortName: 'Sri Gowralaya',
   tagline: 'Building Dreams, Crafting Legacies',
   heroTagline: 'Build Your Future With Us',
-  phone: '+91 98411 37507',
-  phoneRaw: '919841137507',
+  /** Primary number: every "Call Now" button dials this. */
+  phone: '+91 63811 84146',
+  /** Secondary number: listed after the primary wherever full contact details are shown. */
+  phoneSecondary: '+91 98411 37507',
+  /** WhatsApp chats open with this number (country code + digits, no spaces). */
+  whatsappNumber: '916381184146',
   email: 'sreegowralaya@gmail.com',
   // Office location — same as the Lakshmi Nivas project (Madambakkam).
   address: 'Plot No, 11. Parasuvanath Avenue, Gandhi Street, ALS Nagar Main Road, Madambakkam, Chennai - 600 126',

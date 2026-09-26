@@ -1,0 +1,48 @@
+{
+  "source": "SriGowralaya_LakshmiNivas_Madambakkam_Brochure.pdf",
+  "sha256": "8d04f0511de862e2997bd675eb49971889884cdab50e6a47136979e0d9e69533",
+  "pages": [
+    {
+      "file": "page-01.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 98768
+    },
+    {
+      "file": "page-02.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 164024
+    },
+    {
+      "file": "page-03.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 89506
+    },
+    {
+      "file": "page-04.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 118066
+    },
+    {
+      "file": "page-05.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 109504
+    },
+    {
+      "file": "page-06.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 86318
+    },
+    {
+      "file": "page-07.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 55372
+    }
+  ]
+}

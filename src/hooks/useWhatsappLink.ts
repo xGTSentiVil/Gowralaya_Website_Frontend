@@ -16,5 +16,5 @@ export function useWhatsappLink(fallbackMessage: string = company.whatsappDefaul
   const { pathname } = useLocation();
   const adLanding = useSyncExternalStore(noSubscribe, adLandingPath, () => null);
   const text = whatsappMessage(pathname, adLanding, fallbackMessage);
-  return `https://wa.me/${company.phoneRaw}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${company.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }

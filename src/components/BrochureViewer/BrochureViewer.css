@@ -1,0 +1,180 @@
+.brochure-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1300; /* above the navbar, sticky call bar and lead popup */
+  display: flex;
+  flex-direction: column;
+  background: #1f150d;
+  animation: fadeIn 0.2s ease;
+}
+
+/* ── Top bar ─────────────────────────────────────────────────────────────── */
+
+.brochure-viewer__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 20px;
+  padding-top: calc(10px + env(safe-area-inset-top));
+  background: var(--bg-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-on-dark);
+}
+
+.brochure-viewer__title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.brochure-viewer__title strong {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brochure-viewer__title span {
+  font-size: 0.78rem;
+  color: var(--text-on-dark-muted);
+}
+
+.brochure-viewer__download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.brochure-viewer__download:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--gold-light);
+}
+
+.brochure-viewer__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transition: background var(--transition-fast);
+}
+
+.brochure-viewer__close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Pages ───────────────────────────────────────────────────────────────── */
+
+.brochure-viewer__scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* scrolling past the end doesn't move the page behind */
+  -webkit-overflow-scrolling: touch;
+}
+
+.brochure-viewer__pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 12px 28px;
+}
+
+.brochure-viewer__page {
+  margin: 0;
+  width: min(100%, 1100px);
+  background: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
+}
+
+.brochure-viewer__page img {
+  display: block;
+  width: 100%;
+  height: auto; /* width/height attributes reserve the space before it loads */
+}
+
+.brochure-viewer__end {
+  margin: 8px 0 0;
+  text-align: center;
+  color: var(--text-on-dark-muted);
+  font-size: 0.95rem;
+}
+
+/* ── Call / WhatsApp, always in reach ────────────────────────────────────── */
+
+.brochure-viewer__cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  background: var(--bg-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brochure-viewer__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: filter var(--transition-fast);
+}
+
+.brochure-viewer__btn:hover {
+  filter: brightness(1.06);
+}
+
+.brochure-viewer__btn--call {
+  background: var(--gold);
+  color: #2A1A0E;
+}
+
+/* Same treatment as the site's sticky WhatsApp button (brand palette, no new colours). */
+.brochure-viewer__btn--wa {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--gold-light);
+  border: 1px solid rgba(232, 213, 160, 0.45);
+}
+
+@media (min-width: 768px) {
+  .brochure-viewer__cta {
+    grid-template-columns: repeat(2, minmax(0, 260px));
+    justify-content: center;
+  }
+
+  .brochure-viewer__pages {
+    padding: 28px 24px 36px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  /* Keep the bar to one line on small phones: the icon says "download". */
+  .brochure-viewer__download span {
+    display: none;
+  }
+
+  .brochure-viewer__download {
+    padding: 10px;
+  }
+}

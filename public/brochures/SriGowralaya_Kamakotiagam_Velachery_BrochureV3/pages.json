@@ -1,0 +1,48 @@
+{
+  "source": "SriGowralaya_Kamakotiagam_Velachery_BrochureV3.pdf",
+  "sha256": "a7efe4b282e146bed746effc47c323a509138c8f953707b18c0961a3073804a6",
+  "pages": [
+    {
+      "file": "page-01.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 109320
+    },
+    {
+      "file": "page-02.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 173010
+    },
+    {
+      "file": "page-03.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 52692
+    },
+    {
+      "file": "page-04.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 67426
+    },
+    {
+      "file": "page-05.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 131634
+    },
+    {
+      "file": "page-06.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 175040
+    },
+    {
+      "file": "page-07.webp",
+      "w": 1600,
+      "h": 1131,
+      "bytes": 186768
+    }
+  ]
+}

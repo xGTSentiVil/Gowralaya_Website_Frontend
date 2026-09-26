@@ -35,7 +35,7 @@ export function useLeadSubmit() {
     ]
       .filter(Boolean)
       .join('\n\n');
-    return `https://wa.me/${company.phoneRaw}?text=${encodeURIComponent(body)}`;
+    return `https://wa.me/${company.whatsappNumber}?text=${encodeURIComponent(body)}`;
   };
 
   const submit = async (data: LeadData) => {

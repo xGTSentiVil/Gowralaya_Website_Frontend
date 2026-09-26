@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Download, Box, MapPin, Calendar, Building, Layers, Home, CalendarClock, Check } from 'lucide-react';
+import { ArrowLeft, Box, MapPin, Calendar, Building, Layers, Home, CalendarClock, Check } from 'lucide-react';
 import { YoutubeIcon } from '../../components/icons/SocialIcons';
 import { company } from '../../data/company';
 import {
   getProjectById,
   getProjectThumbnail,
-  getProjectBrochureUrl,
   getProjectYearLabel,
   getProjectKindLabel,
 } from '../../data/projects';
@@ -17,7 +16,7 @@ import Testimonials from '../../components/Testimonials/Testimonials';
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal';
 import CtaCall from '../../components/CtaCall/CtaCall';
 import LeadForm from '../../components/LeadForm/LeadForm';
-import { notifyBrochureDownloaded } from '../../components/LeadPopup/LeadPopup';
+import ProjectBrochure from '../../components/BrochureViewer/ProjectBrochure';
 import './ProjectDetail.css';
 
 const FALLBACK_GRADIENTS: Record<string, string> = {
@@ -66,7 +65,6 @@ export default function ProjectDetail() {
     );
   }
 
-  const brochureUrl = getProjectBrochureUrl(project);
   const yearLabel = getProjectYearLabel(project);
   const isUpcoming = project.status === 'upcoming';
   const isSoldOut = project.status === 'sold-out';
@@ -248,22 +246,7 @@ export default function ProjectDetail() {
               <ScrollReveal delay={200}>
                 <div className="project-detail__actions">
                   <CtaCall withLabel id="detail-call-btn" />
-                  {brochureUrl && (
-                    <a
-                      href={brochureUrl}
-                      className="project-detail__action project-detail__action--primary"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      id="download-brochure"
-                      download
-                      /* No preventDefault — the PDF downloads as normal; this
-                         only lets the popup offer a callback afterwards. */
-                      onClick={() => notifyBrochureDownloaded(project.name)}
-                    >
-                      <Download size={18} />
-                      Download Brochure
-                    </a>
-                  )}
+                  <ProjectBrochure project={project} />
                   {project.videos?.map((video) => (
                     <a
                       key={video.url}

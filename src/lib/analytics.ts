@@ -19,11 +19,12 @@
 // Events emitted:
 //   call_click        any tel: link clicked            (source, project)
 //   whatsapp_click    any WhatsApp link clicked        (source, project)
+//   brochure_view     brochure opened in the viewer    (project, pages)
 //   brochure_download brochure link pressed            (project)
 //   lead_submit       enquiry form submitted           (source, project)
 // ─────────────────────────────────────────────────────────────────────────────
 
-type EventName = 'call_click' | 'whatsapp_click' | 'brochure_download' | 'lead_submit';
+type EventName = 'call_click' | 'whatsapp_click' | 'brochure_view' | 'brochure_download' | 'lead_submit';
 
 interface EventParams {
   /** Where on the site the action happened, e.g. 'nav-call-btn', 'sticky-whatsapp'. */

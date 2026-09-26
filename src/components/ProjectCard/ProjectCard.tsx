@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Download, Home as HomeIcon } from 'lucide-react';
+import { MapPin, Download, BookOpen, Home as HomeIcon } from 'lucide-react';
 import type { Project } from '../../data/projects';
 import {
   getProjectThumbnail,
   getProjectBrochureUrl,
+  getProjectBrochurePages,
   getProjectYearLabel,
   getProjectKindLabel,
 } from '../../data/projects';
@@ -20,6 +21,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const thumbnailSrc = getProjectThumbnail(project);
   const [imgFailed, setImgFailed] = useState(thumbnailSrc === null);
   const brochureUrl = getProjectBrochureUrl(project);
+  // With rendered pages, the brochure opens in the viewer on the project page.
+  const brochureViewable = getProjectBrochurePages(project).length > 0;
   const yearLabel = getProjectYearLabel(project);
 
   return (
@@ -70,7 +73,19 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <div className="project-card__footer">
           <span className="project-card__year">{yearLabel ?? ''}</span>
           <div className="project-card__actions">
-            {brochureUrl && (
+            {brochureUrl && brochureViewable && (
+              <Link
+                to={`/projects/${project.id}#brochure`}
+                className="project-card__brochure"
+                title="View brochure"
+                onClick={(e) => e.stopPropagation()}
+                id={`brochure-${project.id}`}
+              >
+                <BookOpen size={14} />
+                Brochure
+              </Link>
+            )}
+            {brochureUrl && !brochureViewable && (
               <a
                 href={brochureUrl}
                 className="project-card__brochure"

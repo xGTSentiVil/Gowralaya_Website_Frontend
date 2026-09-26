@@ -59,9 +59,13 @@ export default function Footer() {
 
         <div className="footer__contact">
           <h4>Get In Touch</h4>
-          <a href={`tel:${company.phone}`} className="footer__contact-item">
+          <a href={`tel:${company.phone}`} className="footer__contact-item" id="footer-phone">
             <Phone size={16} />
             <span>{company.phone}</span>
+          </a>
+          <a href={`tel:${company.phoneSecondary}`} className="footer__contact-item" id="footer-phone-alt">
+            <Phone size={16} />
+            <span>{company.phoneSecondary}</span>
           </a>
           <a href={`mailto:${company.email}`} className="footer__contact-item">
             <Mail size={16} />

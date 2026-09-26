@@ -103,7 +103,7 @@ export function canShowPopup(pathname: string): boolean {
  * visitor typing. Interrupting either is exactly what makes popups hated.
  */
 export function isScreenBusy(): boolean {
-  if (document.querySelector('.lightbox, .vmodal')) return true;
+  if (document.querySelector('.lightbox, .vmodal, .brochure-viewer')) return true;
 
   const el = document.activeElement;
   if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {

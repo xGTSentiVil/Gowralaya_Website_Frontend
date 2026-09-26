@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
+import crypto from 'crypto'
 import { fileURLToPath } from 'url'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -169,6 +170,84 @@ function projectImagesPlugin() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Virtual module: 'virtual:brochure-pages'
+//
+// The page images `npm run brochure-pages` renders for the on-page brochure
+// viewer, keyed by PDF file name:
+//   { 'SriGowralaya_…_BrochureV3.pdf': [{ src, w, h }, …] }
+//
+// Each set is checked against its PDF's checksum. If a brochure was replaced
+// and the pages weren't re-rendered, it's left out (with a build warning) and
+// that brochure falls back to opening the PDF, rather than showing old pages.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const BROCHURE_VIRTUAL_ID = 'virtual:brochure-pages'
+const RESOLVED_BROCHURE_ID = '\0' + BROCHURE_VIRTUAL_ID
+
+interface BrochureManifest {
+  source: string
+  sha256: string
+  pages: { file: string; w: number; h: number }[]
+}
+
+function brochurePagesPlugin(): Plugin {
+  let brochuresDir = ''
+
+  return {
+    name: 'brochure-pages',
+    configResolved(config) {
+      brochuresDir = path.resolve(config.root, 'public/brochures')
+    },
+    resolveId(id) {
+      if (id === BROCHURE_VIRTUAL_ID) return RESOLVED_BROCHURE_ID
+    },
+    load(id) {
+      if (id !== RESOLVED_BROCHURE_ID) return
+
+      const map: Record<string, { src: string; w: number; h: number }[]> = {}
+      const folders = fs.existsSync(brochuresDir)
+        ? fs.readdirSync(brochuresDir, { withFileTypes: true }).filter((e) => e.isDirectory())
+        : []
+
+      for (const folder of folders) {
+        const dir = path.join(brochuresDir, folder.name)
+        const manifestPath = path.join(dir, 'pages.json')
+        if (!fs.existsSync(manifestPath)) continue
+
+        let manifest: BrochureManifest
+        try {
+          manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+        } catch {
+          this.warn(`Unreadable ${path.relative(process.cwd(), manifestPath)}; run "npm run brochure-pages".`)
+          continue
+        }
+
+        const pdfPath = path.join(brochuresDir, manifest.source)
+        if (!fs.existsSync(pdfPath)) continue // pages left over from a removed PDF
+
+        const sha = crypto.createHash('sha256').update(fs.readFileSync(pdfPath)).digest('hex')
+        const complete = manifest.pages.every((p) => fs.existsSync(path.join(dir, p.file)))
+        if (sha !== manifest.sha256 || !complete) {
+          this.warn(
+            `${manifest.source} changed since its pages were rendered. Run "npm run brochure-pages"; ` +
+              `until then it opens as a plain PDF.`
+          )
+          continue
+        }
+
+        map[manifest.source] = manifest.pages.map((p) => ({
+          src: `/brochures/${encodeURIComponent(folder.name)}/${p.file}`,
+          w: p.w,
+          h: p.h,
+        }))
+      }
+
+      return `export default ${JSON.stringify(map)}`
+    },
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Google Ads tag
 //
 // When VITE_GOOGLE_ADS_ID is set (.env), puts Google's tag near the top of the
@@ -229,7 +308,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, fileURLToPath(new URL('.', import.meta.url)), 'VITE_')
 
   return {
-    plugins: [react(), projectImagesPlugin(), googleAdsTagPlugin({ ...env, ...pickViteEnv(process.env) })],
+    plugins: [react(), projectImagesPlugin(), brochurePagesPlugin(), googleAdsTagPlugin({ ...env, ...pickViteEnv(process.env) })],
     build: {
       // scripts/prerender.mjs reads this to work out which async CSS/JS chunks a
       // route needs, and links them straight from the static HTML. Without it a
